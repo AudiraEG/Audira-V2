@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHN0eWxlPSJkaXNwbGF5OmJsb2NrIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjE2IiBmaWxsPSIjQzc5QjJGIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuNSAyMC41KSBzY2FsZSg4LjUpIj48cG9seWdvbiBwb2ludHM9IjAuMDAsNy4wMCAyLjUwLDAuMDAgMy41MCwwLjAwIDYuMDAsNy4wMCA0LjQwLDcuMDAgMy4wMCwzLjA5IDEuNjAsNy4wMCIgZmlsbD0iIzBCMTAyMCIvPjwvZz48L3N2Zz4=">
+<meta name="theme-color" content="#0A0E18">
+<title>AUDIRA — من نحن</title>
+<script>
+(function(){
+  var t=null,l=null;
+  try{t=localStorage.getItem('audira-theme');l=localStorage.getItem('audira-lang')}catch(e){}
+  if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+  var d=document.documentElement;d.setAttribute('data-theme',t);
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='light'?'#F6F4EE':'#0A0E18');
+  if(l==='en'){d.lang='en';d.dir='ltr'}else{d.lang='ar';d.dir='rtl'}
+  d.classList.add('no-intro');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="audira-shared.css">
+</head>
+<body>
+<canvas id="pf" aria-hidden="true"></canvas>
+
+<header class="bar sc">
+  <a class="logo" href="index2.html" aria-label="AUDIRA">
+    <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+    <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+    <small>الذكاء المالي والتكنولوجيا</small>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a class="l" href="index2.html">الرئيسية</a>
+    <a class="l" href="services.html">خدماتنا</a>
+    <a class="l" href="about-models.html" aria-current="page">من نحن</a>
+    <a class="l" href="contact.html">تواصل معنا</a>
+    <a class="pill" href="contact.html">احجز استشارة مجانية</a>
+    <button class="lgb" type="button" id="lgb" aria-label="Language">EN</button>
+    <button class="tg" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <button class="mbt" type="button" id="mbt" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="قائمة الجوال" hidden>
+  <a class="ml" href="index2.html">الرئيسية</a>
+  <a class="ml" href="services.html">خدماتنا</a>
+  <a class="ml" href="about-models.html" aria-current="page">من نحن</a>
+  <a class="ml" href="contact.html">تواصل معنا</a>
+  <a class="btn" href="contact.html">احجز استشارة مجانية</a>
+</nav>
+
+<main>
+  <section class="page-hd">
+    <div class="x-w">
+      <div class="x-k">من نحن</div>
+      <h1>نجمع بين الخبرة المالية والقدرات التقنية والتدريبية لتقديم حلول مترابطة.</h1>
+      <p>AUDIRA مجموعة للذكاء المالي والتكنولوجيا، تخدم الشركات في مصر ودول مجلس التعاون الخليجي.</p>
+    </div>
+  </section>
+
+  <!-- Markets -->
+  <section class="x-mk">
+    <div class="x-mt rv"><img class="ph" id="img-egypt" src="hosted-app/src/img/cairo.jpg" alt="" loading="lazy" decoding="async"><div><small>EGYPT</small><b>مصر</b></div></div>
+    <div class="x-mt rv" style="--d:.1s"><img class="ph" id="img-gcc" src="hosted-app/src/img/gulf.jpg" alt="" loading="lazy" decoding="async"><div><small>GCC</small><b>دول مجلس التعاون الخليجي</b></div></div>
+  </section>
+
+  <!-- About & Team -->
+  <section class="x-sec alt" id="about">
+    <div class="x-w x-ab">
+      <div class="x-ai rv"><img class="ph" id="img-about" src="hosted-app/src/img/about.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="rv" style="--d:.1s">
+        <div class="x-k">من نحن</div>
+        <h2 class="x-t2">نجمع بين الخبرة المالية والقدرات التقنية والتدريبية لتقديم حلول مترابطة.</h2>
+        <p class="x-p">AUDIRA مجموعة للذكاء المالي والتكنولوجيا، تخدم الشركات في مصر ودول مجلس التعاون الخليجي.</p>
+        <div class="x-team">
+          <h4>خبرات فريق AUDIRA</h4>
+          <p>يجمع الفريق بين تخصصات مالية ومحاسبية وتحليلية وتقنية وتدريبية، بما يتيح معالجة التحديات من أكثر من زاوية.</p>
+          <ul>
+            <li>المحاسبة والإدارة المالية والمراجعة والتحليل المالي.</li>
+            <li>تحليل البيانات وذكاء الأعمال.</li>
+            <li>البرمجة وتطوير التطبيقات والحلول التقنية.</li>
+            <li>الذكاء الاصطناعي وأتمتة العمليات والتدريب.</li>
+          </ul>
+          <p>مزيج من المؤهلات المهنية ضمن الفريق، إلى جانب المهارات العملية في <bdi>Excel</bdi>، <bdi>Power BI</bdi>، <bdi>SQL</bdi>، <bdi>Python</bdi>.</p>
+          <div class="x-q"><b>CMA</b><b>ACCA</b><b>CPA</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="x-sec alt" id="sectors">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">القطاعات التي نخدمها</div>
+        <h2>خبرات في أنشطة اقتصادية متنوعة</h2>
+        <p>نكيّف الحلول وفق طبيعة كل نشاط.</p>
+      </div>
+      <div class="x-sg">
+        <div class="x-s rv"><b>01</b>الصناعة والتصنيع</div>
+        <div class="x-s rv"><b>02</b>التجارة والتوزيع</div>
+        <div class="x-s rv"><b>03</b>العقارات</div>
+        <div class="x-s rv"><b>04</b>المقاولات والإنشاءات</div>
+        <div class="x-s rv"><b>05</b>الخدمات والشركات المهنية</div>
+        <div class="x-s rv"><b>06</b>الاستثمار</div>
+        <div class="x-s rv"><b>07</b>تأجير السيارات</div>
+        <div class="x-s rv"><b>08</b>المطاعم والفنادق</div>
+        <div class="x-s rv"><b>09</b>الشركات الصغيرة والمتوسطة</div>
+        <div class="x-s rv"><b>10</b>الشركات الناشئة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap faqw rv">
+      <div>
+        <div class="k"><b>06</b>الأسئلة الشائعة</div>
+        <div class="big">قبل أن تسأل، ربما تجد الجواب هنا</div>
+      </div>
+      <div>
+        <details open><summary>أين تعملون؟</summary><p>نخدم الشركات في مصر ودول مجلس التعاون الخليجي.</p></details>
+        <details><summary>هل يمكن الاستفادة من خدمة واحدة فقط؟</summary><p>نعم. خدماتنا مترابطة، ويمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل.</p></details>
+        <details><summary>ما الأدوات التي تعملون بها؟</summary><p><bdi>Excel</bdi> المتقدم، <bdi>Power BI</bdi>، <bdi>SQL</bdi>، <bdi>Python</bdi> وأدوات الذكاء الاصطناعي.</p></details>
+        <details><summary>هل التطبيق المخصص يعرض بياناتنا لحظة بلحظة؟</summary><p>التطبيق يرتبط ببيانات الشركة بحسب إعدادات التكامل المتفق عليها. وتحديث البيانات الفوري يعتمد على مصادر البيانات والتكاملات وإعدادات النظام لديكم.</p></details>
+        <details><summary>هل تمثلونا أمام الجهات الضريبية؟</summary><p>التمثيل يتم وفق التراخيص والاشتراطات المعمول بها في كل دولة. تقديم الخدمات الضريبية والتمثيل يخضع للقوانين ومتطلبات الترخيص والتفويض في الدولة المعنية.</p></details>
+        <details><summary>كيف تُحدَّد الأسعار؟</summary><p>نختار طريقة التعاون وفق نطاق العمل واحتياجاتك: اشتراك شهري أو مشروع محدد أو شراكة سنوية أو خدمات عند الطلب.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open CTA -->
+  <section class="cta2 rv" aria-labelledby="cta-title">
+    <div class="in">
+      <div class="cta-copy">
+        <div class="x-k">الخطوة التالية</div>
+        <h2 class="disp" id="cta-title">لنبدأ بمحادثة <em>واضحة</em>.</h2>
+        <p class="cta-sub">شاركنا التحدي الحالي في شركتك — وسنقترح عليك نطاق العمل الأنسب في المحاسبة، التحليل المالي، أو الحلول التقنية.</p>
+        <div class="cta-meta"><span>مصر ودول مجلس التعاون الخليجي</span><span>رد مباشر عبر واتساب أو البريد</span></div>
+      </div>
+      <div class="cta-act">
+        <a class="btn" href="https://wa.me/201020837672" target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <a class="btn o" href="contact.html">أو املأ نموذج التواصل</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="fbig">
+          <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+          <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+        </div>
+        <p class="ab"><span dir="ltr" style="display:block;text-align:right;unicode-bidi:isolate">AUDIRA · Financial Intelligence &amp; Technology Group<br>Intelligence That Empowers Business</span><span style="display:block;margin-top:10px">خدمات مالية وتقنية لشركات مصر ودول مجلس التعاون الخليجي.</span></p>
+      </div>
+      <div><h5>الصفحة</h5><a href="index2.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="about-models.html">من نحن</a><a href="contact.html">تواصل معنا</a></div>
+      <div><h5>الخدمات</h5><a href="services.html">الإدارة المالية والمحاسبية</a><a href="services.html">الخدمات الضريبية</a><a href="services.html">تحليل البيانات وذكاء الأعمال</a><a href="services.html">التطبيقات المخصصة</a><a href="services.html">التدريب والتطوير</a><a href="services.html">الموازنات والتخطيط</a></div>
+      <div><h5>تواصل</h5><a href="contact.html">احجز استشارة مجانية</a><a href="https://wa.me/201020837672" target="_blank" rel="noopener">+20 1020837672</a><a href="mailto:audiraeg@audiraeg.com">audiraeg@audiraeg.com</a><a>مصر ودول مجلس التعاون الخليجي</a></div>
+    </div>
+    <div class="fb"><span dir="ltr">AUDIRA · Financial Intelligence &amp; Technology Group © 2026</span><span>جميع الحقوق محفوظة</span></div>
+  </div>
+</footer>
+
+<button id="btt" type="button" aria-label="العودة للأعلى" title="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+<script src="audira-media.js"></script>
+<script src="audira-shared.js"></script>
+</body>
+</html>
