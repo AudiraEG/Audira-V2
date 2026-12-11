@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHN0eWxlPSJkaXNwbGF5OmJsb2NrIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjE2IiBmaWxsPSIjQzc5QjJGIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuNSAyMC41KSBzY2FsZSg4LjUpIj48cG9seWdvbiBwb2ludHM9IjAuMDAsNy4wMCAyLjUwLDAuMDAgMy41MCwwLjAwIDYuMDAsNy4wMCA0LjQwLDcuMDAgMy4wMCwzLjA5IDEuNjAsNy4wMCIgZmlsbD0iIzBCMTAyMCIvPjwvZz48L3N2Zz4=">
+<meta name="theme-color" content="#0A0E18">
+<title>AUDIRA — Financial Intelligence &amp; Technology Group</title>
+<script>
+(function(){
+  var t=null,l=null;
+  try{t=localStorage.getItem('audira-theme');l=localStorage.getItem('audira-lang')}catch(e){}
+  if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+  var d=document.documentElement;
+  d.setAttribute('data-theme',t);
+  var mc=document.querySelector('meta[name="theme-color"]');
+  if(mc)mc.setAttribute('content',t==='light'?'#F6F4EE':'#0A0E18');
+  if(l==='en'){d.lang='en';d.dir='ltr'}else{d.lang='ar';d.dir='rtl'}
+  try{if(sessionStorage.getItem('audira_intro_seen'))d.classList.add('no-intro')}catch(e){}
+  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('no-intro')}catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark]{
+  --bg:#0A0E18;--bg2:#131A2A;--ink:#F3F1EC;--mut:#9DA7BA;
+  --ac:#D9B24E;--acf:#C79B2F;--onac:#0A0E18;--ln:rgba(243,241,236,.10);
+  --card:rgba(255,255,255,.04);--cardh:rgba(255,255,255,.07);
+  --sh:0 20px 50px rgba(0,0,0,.48);
+  --cvt:157,167,186;--cvA:217,178,78;--cvb:199,155,47;--cvn:255,244,214;--cvi:243,241,236;
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#F6F4EE;--bg2:#ECE8DF;--ink:#141413;--mut:#5C5952;
+  --ac:#A87F1C;--acf:#8C6812;--onac:#FAF8F3;--ln:rgba(20,20,19,.12);
+  --card:#FAF8F3;--cardh:#FDFCF9;
+  --sh:0 12px 32px rgba(20,20,19,.07);
+  --cvt:92,89,82;--cvA:168,127,28;--cvb:140,104,18;--cvn:20,20,19;--cvi:20,20,19;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',Cairo,Tahoma,system-ui,sans-serif;
+  line-height:1.78;overflow-x:hidden;transition:background .4s,color .4s;
+}
+html[dir=ltr] body{font-family:'IBM Plex Sans Arabic',Barlow,system-ui,sans-serif}
+h1,h2,h3,h4,.big,.x-h h2,.x-t2,.x-m h3,.x-mt b,.cta2 .disp,.cap h1,.cap h2{
+  font-family:'Readex Pro','IBM Plex Sans Arabic',Cairo,sans-serif;
+  letter-spacing:0;
+}
+a{color:inherit}
+[id]{scroll-margin-top:84px}
+.lg-l{display:none}.lg-d{display:inline-flex}
+:root[data-theme=light] .lg-l{display:inline-flex}:root[data-theme=light] .lg-d{display:none}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* Intro */
+html.no-intro #intro{display:none!important}
+#intro{position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .4s ease}
+#intro.out{opacity:0;pointer-events:none}
+#ilg{width:min(78vw,640px);height:auto;overflow:visible}
+#intro .isub{font:600 clamp(1.05rem,2vw,1.35rem) 'Readex Pro',Cairo,Barlow,sans-serif;color:var(--mut);opacity:0;direction:rtl}
+html[dir=ltr] #intro .isub{direction:ltr}
+html.introing,html.introing body{overflow:hidden}
+.il{opacity:0}
+
+/* Scroll Progress & Particle Canvas */
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(270deg,#A87F1C,#D9B24E);transform:scaleX(0);transform-origin:right center;pointer-events:none;will-change:transform}
+html[dir=ltr] #sp{transform-origin:left center;background:linear-gradient(90deg,#A87F1C,#D9B24E)}
+#pf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:41}
+
+/* Fixed Header */
+.bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;z-index:50;gap:14px;border-bottom:1px solid transparent;transition:background .3s,backdrop-filter .3s,border-color .3s}
+.bar.sc{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom-color:var(--ln)}
+.logo{display:flex;align-items:center;gap:14px;direction:ltr;text-decoration:none}
+.logo small{color:var(--mut);font-size:12px;direction:rtl;border-left:1px solid var(--ln);padding-left:14px}
+html[dir=ltr] .logo small{direction:ltr}
+.nav{display:flex;align-items:center;gap:20px;font-size:14px}
+.nav a.l{text-decoration:none;color:var(--mut);transition:color .2s;position:relative;padding:4px 0;white-space:nowrap}
+.nav a.l:hover,.nav a.l.active{color:var(--ac)}
+.nav a.l.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ac);border-radius:2px}
+.pill{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--ac);background:linear-gradient(135deg,var(--ac),var(--acf));color:var(--onac);padding:8px 18px;border-radius:3px;transition:filter .25s,box-shadow .25s;white-space:nowrap}
+.pill:hover{filter:brightness(1.07);box-shadow:0 6px 18px rgba(217,178,78,.22)}
+.tg,.lgb,.mbt{height:36px;border-radius:3px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;transition:.25s;display:grid;place-items:center}
+.tg{width:36px}.lgb{min-width:36px;padding:0 11px;font:600 13px Barlow,Cairo,sans-serif;letter-spacing:.04em}
+.tg:hover,.lgb:hover,.mbt:hover{border-color:var(--ac);color:var(--ac)}
+.tg svg,.mbt svg{width:18px;height:18px}.tg .sun{display:none}
+:root[data-theme=light] .tg .sun{display:block}:root[data-theme=light] .tg .moon{display:none}
+.mbt{display:none;width:36px}
+.mnav{position:fixed;top:68px;inset-inline:4vw;z-index:51;background:color-mix(in srgb,var(--bg2) 96%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--ln);border-radius:8px;padding:18px;display:grid;gap:6px;box-shadow:var(--sh)}
+.mnav[hidden]{display:none}
+.mnav a.ml{text-decoration:none;color:var(--ink);padding:11px 12px;border-radius:4px;font-weight:600;font-size:1rem;transition:background .2s,color .2s}
+.mnav a.ml:hover,.mnav a.ml.active{background:var(--cardh);color:var(--ac)}
+.mnav .btn{margin-top:8px;width:100%;text-align:center}
+
+/* Interactive Hero (#track / #cv) */
+#track{height:640vh;position:relative;z-index:40}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;contain:layout paint}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(0)}
+.glow{position:absolute;left:-10vw;bottom:-20vh;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(217,178,78,.12),transparent);pointer-events:none}
+:root[data-theme=light] .glow{background:radial-gradient(closest-side,rgba(168,127,28,.10),transparent)}
+.caps{position:absolute;right:6vw;top:50%;width:min(32vw,420px);height:0;z-index:2}
+html[dir=ltr] .caps{right:auto;left:6vw}
+.cap{position:absolute;top:0;opacity:0;transform:translateY(calc(-50% + 16px));transition:opacity .24s ease-out,transform .24s ease-out;pointer-events:none}
+.cap.on{opacity:1;transform:translateY(-50%);transition:opacity .45s ease-out .22s,transform .45s ease-out .22s;pointer-events:auto}
+.tag{display:flex;align-items:center;gap:10px;color:var(--ac);font-size:12.5px;margin-bottom:14px;font-weight:600}
+.tag::before{content:"";width:28px;height:1px;background:currentColor}
+.cap h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800;line-height:1.4;margin-bottom:12px}
+.cap h1{font-size:clamp(1.9rem,3.6vw,3.2rem);font-weight:800;line-height:1.35;margin-bottom:16px}
+.cap h1 em{font-style:normal;color:var(--ac);position:relative;display:inline-block}
+.cap h1 em svg{position:absolute;left:-2%;bottom:-10px;width:104%;height:12px;overflow:visible}
+.cap p{color:var(--mut);font-size:clamp(.95rem,1.2vw,1.05rem)}
+.cap:first-child p{color:color-mix(in srgb,var(--ink) 75%,var(--mut))}
+.hero-skip-inline{margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:3px;background:linear-gradient(135deg,var(--ac),var(--acf));color:var(--onac);font-weight:700;font-size:.92rem;text-decoration:none;transition:filter .25s,box-shadow .25s}
+.hero-skip-inline:hover{filter:brightness(1.07);box-shadow:0 8px 22px rgba(217,178,78,.25)}
+.hero-skip-float{position:absolute;bottom:24px;inset-inline-end:6vw;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:3px;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg2) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none;transition:border-color .25s,color .25s}
+.hero-skip-float:hover{border-color:var(--ac);color:var(--ac)}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13.5px;font-weight:500;color:color-mix(in srgb,var(--ink) 62%,var(--mut));display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s;z-index:2}
+.hint::after{content:"";width:1px;height:28px;background:linear-gradient(color-mix(in srgb,var(--ink) 62%,var(--mut)),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.dots{position:absolute;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
+html[dir=ltr] .dots{left:auto;right:22px}
+.dots i{width:4px;height:4px;border-radius:9px;background:var(--ln);transition:.4s}
+.dots i.on{height:22px;background:var(--ac)}
+
+/* Shared Section Typography & Buttons */
+.x-sec,.sec{padding:92px 6vw;position:relative}
+.x-sec{background:var(--bg)}.x-sec.alt,.sheet{background:var(--bg2);border-block:1px solid var(--ln)}
+.x-w,.wrap{max-width:1240px;margin:0 auto}
+.x-h{margin-bottom:46px;max-width:52em;text-align:start}
+.x-k,.k{font:700 13px/1.5 'IBM Plex Sans Arabic',Cairo,Barlow,sans-serif;color:var(--ac);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.k b,.x-n,.x-m i,.x-s b,.st b,.pr,.x-q b{font-family:'IBM Plex Mono',Barlow,monospace;font-variant-numeric:tabular-nums}
+.k b{font-weight:600;font-size:13px;opacity:.75;direction:ltr}
+.x-h h2,.x-t2,.big{font-size:clamp(1.85rem,3.4vw,2.75rem);font-weight:800;line-height:1.32}
+.x-h p,.lead{color:var(--mut);font-size:clamp(.98rem,1.3vw,1.1rem);line-height:1.85;margin-top:14px;max-width:52ch}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}.rv.v{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--ac),var(--acf));color:var(--onac);font-weight:700;text-decoration:none;padding:13px 28px;border-radius:3px;font-size:.96rem;transition:filter .25s,box-shadow .25s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.07);box-shadow:0 8px 24px rgba(217,178,78,.24)}
+.btn.o{background:transparent;border:1.5px solid var(--ln);color:var(--ink)}
+.btn.o:hover{background:color-mix(in srgb,var(--ac) 10%,transparent);border-color:var(--ac);box-shadow:none}
+.badge{display:inline-block;font-size:.74rem;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 48%,transparent);border-radius:3px;padding:3px 10px;font-weight:500}
+
+/* 3x2 Compact Services Grid */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc-card{background:var(--card);border:1px solid var(--ln);border-top:2px solid var(--ac);border-radius:3px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s,border-color .25s,transform .25s;cursor:pointer}
+.svc-card:hover{background:var(--cardh);border-color:color-mix(in srgb,var(--ac) 60%,var(--ln));transform:translateY(-3px)}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.svc-ico{width:42px;height:42px;border-radius:3px;background:color-mix(in srgb,var(--ac) 12%,var(--bg2));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--ln));color:var(--ac);display:grid;place-items:center;flex:none}
+.svc-ico svg{width:20px;height:20px}
+.svc-code{font:600 12px 'IBM Plex Mono',Barlow,monospace;letter-spacing:.14em;color:var(--mut);direction:ltr}
+.svc-card h3{font-size:1.22rem;font-weight:700;line-height:1.45;margin-bottom:10px}
+.svc-card p{color:var(--mut);font-size:.93rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:22px}
+.svc-act{display:inline-flex;align-items:center;gap:8px;color:var(--ac);font-weight:700;font-size:.9rem;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;align-self:flex-start}
+.svc-act svg{width:16px;height:16px;transition:transform .2s}
+.svc-card:hover .svc-act svg{transform:translateX(-4px)}
+html[dir=ltr] .svc-card:hover .svc-act svg{transform:translateX(4px)}
+html[dir=ltr] .svc-act svg{transform:scaleX(-1)}
+html[dir=ltr] .svc-card:hover .svc-act svg{transform:scaleX(-1) translateX(-4px)}
+
+/* Accessible Service Detail Modal (<dialog>) */
+dialog.svc-dlg{
+  margin:auto;padding:0;border:1px solid var(--ln);border-top:3px solid var(--ac);
+  border-radius:6px;background:var(--bg);color:var(--ink);
+  width:min(92vw,720px);max-height:88vh;box-shadow:var(--sh);overflow:hidden;
+}
+:root[data-theme=dark] dialog.svc-dlg{background:var(--bg2)}
+dialog.svc-dlg::backdrop{background:rgba(6,10,20,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dlg-in{padding:32px 32px 28px;overflow-y:auto;max-height:88vh}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.dlg-k{font:600 12px 'IBM Plex Mono',Barlow,monospace;letter-spacing:.14em;color:var(--ac);text-transform:uppercase}
+.dlg-x{width:36px;height:36px;border-radius:3px;border:1px solid var(--ln);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:20px;line-height:1;flex:none;transition:.2s}
+.dlg-x:hover{border-color:var(--ac);color:var(--ac)}
+.dlg-title{font-size:clamp(1.45rem,2.5vw,1.95rem);font-weight:800;line-height:1.35;margin-bottom:12px}
+.dlg-desc{color:var(--mut);font-size:1rem;line-height:1.85;padding-bottom:18px;border-bottom:1px solid var(--ln)}
+.dlg-sec{margin-top:20px}
+.dlg-sec h4{font-size:1.02rem;font-weight:700;color:var(--ac);margin-bottom:10px}
+.dlg-list{list-style:none;padding:0;display:grid;gap:8px}
+.dlg-list li{position:relative;padding-inline-start:20px;font-size:.95rem;line-height:1.75;color:var(--ink)}
+.dlg-list li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:9px;height:2px;background:var(--ac)}
+.dlg-note{margin-top:16px;padding:12px 14px;border-radius:3px;background:var(--card);border:1px solid var(--ln);border-inline-start:3px solid var(--ac);font-size:.88rem;color:var(--mut);line-height:1.75}
+.dlg-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;direction:ltr}
+.dlg-tools span{border:1px solid color-mix(in srgb,var(--ac) 50%,var(--ln));color:var(--ac);border-radius:3px;padding:2px 12px;font-size:12.5px}
+.dlg-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+/* Smart App Section (#smart-app) */
+.app-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.app-pts{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:28px 0 32px;list-style:none;padding:0}
+.app-pts li{display:flex;align-items:flex-start;gap:10px;font-size:.94rem;line-height:1.65;color:var(--ink)}
+.app-pts li::before{content:"✦";color:var(--ac);font-size:.85rem;flex:none;margin-top:2px}
+.phones{display:flex;justify-content:center;align-items:center;gap:20px;direction:ltr}
+.phone{
+  width:min(46%,245px);background:var(--bg);border:6px solid color-mix(in srgb,var(--ink) 16%,var(--bg2));
+  border-radius:28px;padding:16px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;position:relative;
+}
+:root[data-theme=dark] .phone{border-color:#1D2740;background:#0D1322}
+.phone::before{content:"";width:52px;height:4px;border-radius:4px;background:var(--ln);margin:0 auto 4px}
+.ph-hd{text-align:center;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+.ph-hd b{display:block;font:700 13px 'Readex Pro',Barlow,sans-serif;letter-spacing:.12em;color:var(--ink)}
+.ph-hd small{display:block;font:600 9.5px 'IBM Plex Mono',Barlow,monospace;letter-spacing:.12em;color:var(--ac);margin-top:2px}
+.ph-nt{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px 11px}
+.ph-nt strong{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink);margin-bottom:3px}
+.ph-nt strong i{font-style:normal;color:var(--ac)}
+.ph-nt span{display:block;font-size:10px;color:var(--mut);line-height:1.45}
+.ph-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-kpi{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:9px}
+.ph-kpi small{display:block;font:600 8.5px 'IBM Plex Mono',Barlow,monospace;color:var(--mut);letter-spacing:.06em}
+.ph-kpi b{display:block;font-size:12px;color:var(--ink);margin-top:2px}
+.ph-chart{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px 10px 6px}
+.ph-chart svg{width:100%;height:56px;display:block}
+.ph-ai{background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 40%,var(--ln));border-radius:8px;padding:10px}
+.ph-ai small{display:block;font:700 9px 'IBM Plex Mono',Barlow,monospace;color:var(--ac);letter-spacing:.08em;margin-bottom:3px}
+.ph-ai span{display:block;font-size:10px;color:var(--ink);line-height:1.45}
+
+/* Markets & About */
+.x-mk{display:grid;grid-template-columns:1fr 1fr;min-height:250px;background:var(--bg2);border-block:1px solid var(--ln)}
+.x-mt{position:relative;overflow:hidden;min-height:250px;display:flex;align-items:flex-end;background:var(--bg2);color:var(--ink)}
+.x-mt+.x-mt{border-inline-start:1px solid var(--ln)}
+.x-mt::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 20%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 70%);pointer-events:none}
+.x-mt>div{position:relative;z-index:1;padding:34px 5vw}
+.x-mt small{display:inline-flex;align-items:center;gap:10px;color:var(--ac);font:700 12px 'IBM Plex Mono',Barlow,sans-serif;letter-spacing:.2em;margin-bottom:8px}
+.x-mt small::before{content:"";width:22px;height:1.5px;background:var(--ac)}
+.x-mt b{display:block;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.35}
+.x-ab{max-width:60rem}
+.pq{font-size:clamp(1.5rem,2.8vw,2.3rem);font-weight:800;line-height:1.5;position:relative;padding-top:34px}
+.pq::before{content:"”";position:absolute;top:-20px;inset-inline-start:-4px;font:800 100px/1 Barlow;color:var(--ac);opacity:.85}
+.x-p{color:var(--mut);margin-top:20px;font-size:1.04rem;line-height:1.95}
+.x-ph{color:var(--ink);opacity:.88}
+.x-team{margin-top:28px;background:var(--card);border:1px solid var(--ln);border-inline-start:3px solid var(--ac);border-radius:3px;padding:24px 26px}
+.x-team h4{color:var(--ac);margin-bottom:8px;font-size:1.05rem}
+.x-team p{color:var(--mut);font-size:.95rem}
+.x-team ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.x-team li{padding-inline-start:18px;position:relative;font-size:.95rem}
+.x-team li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:9px;height:2px;background:var(--ac)}
+.x-q{display:flex;gap:10px;direction:ltr;flex-wrap:wrap;margin-top:14px}
+.x-q b{font:700 16px 'IBM Plex Mono',Barlow,monospace;letter-spacing:.08em;border:1.5px solid var(--ac);color:var(--ac);padding:5px 16px;border-radius:3px}
+
+/* Sectors */
+.x-sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.x-s{background:var(--card);border:1px solid var(--ln);border-radius:3px;padding:20px 18px;font-size:.95rem;font-weight:600;line-height:1.6;transition:border-color .25s,background .25s}
+.x-s:hover{background:var(--cardh);border-color:var(--ac)}
+.x-s b{display:block;font-size:13px;color:var(--ac);letter-spacing:.18em;margin-bottom:10px;direction:ltr;text-align:right}
+html[dir=ltr] .x-s b{text-align:left}
+
+/* Why AUDIRA (Stats + Testimonials) */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.st{padding:28px 20px;border-inline-end:1px solid var(--ln);text-align:center;position:relative}
+.st:last-child{border-inline-end:0}
+.st b{display:block;font-size:clamp(2.4rem,4.6vw,3.8rem);font-weight:700;line-height:1;color:var(--ac);direction:ltr}
+.st span{display:block;margin-top:10px;color:var(--mut);font-size:.95rem}
+.x-qg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.x-qg .q{background:var(--bg2);border:1px solid transparent;border-radius:16px;padding:30px 24px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;transition:border-color .25s,transform .25s}
+.x-qg .q:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 38%,transparent)}
+.x-qg .q p{font-size:.98rem;line-height:1.85;color:var(--ink)}
+.x-qg .q small{margin-top:18px;color:var(--ac);font-weight:600;font-size:.86rem}
+.note{margin-top:18px;font-size:.84rem;color:var(--mut)}
+
+/* Engagement Models (#models) — soft cards */
+.x-mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.x-m{background:var(--bg2);border:1px solid transparent;border-radius:16px;padding:36px 22px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;transition:transform .25s,border-color .25s}
+.x-m:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.x-m i{font:600 13px 'IBM Plex Mono',Barlow,monospace;color:var(--ac);letter-spacing:.2em;font-style:normal;display:block;margin-bottom:14px}
+.x-m h3{font-size:1.22rem;font-weight:800;margin-bottom:8px}
+.x-m p{color:var(--mut);font-size:.93rem;line-height:1.7}
+.x-m .pr{margin:22px 0 0;direction:ltr;font-size:1.55rem;font-weight:600;color:var(--ac)}
+.x-m .pr small{font:400 13px 'IBM Plex Sans Arabic',Cairo,sans-serif;opacity:.75;margin-inline-start:6px}
+.x-m:nth-child(3){background:color-mix(in srgb,var(--ac) 14%,var(--bg2));border-color:var(--ac)}
+.x-m:nth-child(3)::before{content:"موصى به";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--onac);font-size:11.5px;font-weight:700;padding:3px 14px;border-radius:99px;white-space:nowrap}
+html[dir=ltr] .x-m:nth-child(3)::before{content:"Recommended"}
+.x-fu-bar{margin-top:24px;background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.x-fu{flex:1 1 360px}.x-fu h4{font-size:1.08rem;font-weight:800;margin-bottom:4px}.x-fu p{color:var(--mut);font-size:.94rem}
+
+/* FAQ */
+.faqw{display:grid;grid-template-columns:.72fr 1.28fr;gap:64px}
+details{border-bottom:1px solid var(--ln);padding:20px 0}
+details summary{cursor:pointer;font-weight:700;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details summary:hover{color:var(--ac)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:400 26px/1 Barlow;color:var(--ac);transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:12px;max-width:60ch;font-size:.96rem}
+
+/* Open CTA (.cta2) */
+.cta2{position:relative;overflow:hidden;background:var(--bg2);color:var(--ink);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.cta2::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 90% at 85% 50%,rgba(217,178,78,.11),transparent 70%);pointer-events:none}
+:root[data-theme=light] .cta2::before{background:radial-gradient(55% 90% at 85% 50%,rgba(168,127,28,.08),transparent 70%)}
+.cta2 .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:86px 6vw;display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap}
+.cta2 .disp{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.28;max-width:15ch}
+.cta2 .disp em{font-style:normal;color:var(--ac)}
+.cta-sub{margin-top:16px;color:var(--mut);font-size:clamp(.98rem,1.3vw,1.12rem);line-height:1.85;max-width:46ch}
+.cta-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:.88rem;color:var(--mut)}
+.cta-meta span{display:inline-flex;align-items:center;gap:8px}
+.cta-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.cta-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-inline-start:1px solid var(--ln);padding-inline-start:40px}
+
+/* Contact */
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.cards{display:grid;gap:14px;margin-top:28px}
+.cc{display:flex;gap:16px;align-items:center;border:1px solid var(--ln);background:var(--card);border-radius:6px;padding:16px 18px;text-decoration:none;transition:border-color .25s,background .25s}
+.cc:hover{background:var(--cardh);border-color:var(--ac)}
+.cc small{display:block;color:var(--mut);font-size:12.5px}.cc b{font-size:1.02rem}
+.cc b.ltr{direction:ltr;display:block;text-align:right}
+html[dir=ltr] .cc b.ltr{text-align:left}
+.cc .ic{width:42px;height:42px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac);display:grid;place-items:center;flex:none}
+.cc .ic svg{width:19px;height:19px}
+.form{background:var(--card);border:1px solid var(--ln);border-top:2px solid var(--ac);border-radius:6px;padding:30px}
+.form label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+.req{color:var(--ac);margin-inline-start:3px}
+.form input,.form select,.form textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:4px;padding:12px 14px;font:inherit;font-size:.93rem;margin-bottom:16px;outline:none;transition:border-color .2s}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ac)}
+.form select{appearance:none;-webkit-appearance:none;padding-inline-end:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D9B24E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:14px 14px;cursor:pointer}
+html[dir=ltr] .form select{background-position:right 14px center}
+.form textarea{min-height:110px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ferr{display:none;margin:0 0 14px;padding:10px 14px;border-radius:4px;border:1px solid rgba(224,82,82,.45);background:rgba(224,82,82,.10);color:#F28B82;font-size:.9rem}
+:root[data-theme=light] .ferr{color:#B3261E;background:rgba(179,38,30,.08);border-color:rgba(179,38,30,.35)}
+.ferr.on{display:block}
+
+/* Footer & Back to top */
+footer{border-top:1px solid var(--ln);padding:68px 6vw 32px;background:var(--bg2)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{font-size:13px;color:var(--ac);margin-bottom:14px}
+footer a{display:block;text-decoration:none;color:var(--mut);font-size:.94rem;margin-bottom:8px}
+footer a:hover{color:var(--ac)}
+footer .ab{color:var(--mut);margin-top:16px;font-size:.94rem;max-width:34ch}
+.fbig{direction:ltr;text-align:right;margin-bottom:16px}
+html[dir=ltr] .fbig{text-align:left}
+html[dir=ltr] .ab span{text-align:left!important}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:46px;padding-top:22px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mut)}
+#btt{position:fixed;inset-inline-end:22px;bottom:22px;z-index:44;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg2) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s,border-color .25s,color .25s;box-shadow:var(--sh)}
+#btt.on{opacity:1;pointer-events:auto;transform:none}
+#btt:hover{border-color:var(--ac);color:var(--ac)}
+#btt svg{width:18px;height:18px}
+
+/* Responsive */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-wrap{grid-template-columns:1fr;gap:42px}
+  .x-mg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .x-sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .nav a.l{display:none}.mbt{display:grid}
+  .faqw,.ct{grid-template-columns:1fr;gap:38px}
+  .stats{grid-template-columns:1fr 1fr}
+  .st:nth-child(odd){border-inline-end:1px solid var(--ln)}
+  .st:nth-child(even){border-inline-end:0}
+  .st{border-bottom:1px solid var(--ln)}
+  .x-qg{grid-template-columns:1fr}
+  .cta2 .in{flex-direction:column;align-items:flex-start;gap:28px;padding:64px 6vw}
+  .cta-act{border-inline-start:0;border-top:1px solid var(--ln);padding-inline-start:0;padding-top:24px;width:100%}
+  .fg{grid-template-columns:1fr 1fr}
+  .fr{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .caps{right:6vw;left:6vw;width:auto;top:auto;bottom:6vh}
+  html[dir=ltr] .caps{right:6vw;left:6vw}
+  .cap{top:auto;bottom:0;transform:translateY(16px)}.cap.on{transform:none}
+  .dots,.hint,.hero-skip-float,.logo small{display:none}
+}
+@media(max-width:600px){
+  .svc-grid,.x-mg,.x-mk{grid-template-columns:1fr}
+  .x-mt+.x-mt{border-inline-start:0;border-top:1px solid var(--ln)}
+  .x-sg{grid-template-columns:1fr 1fr}
+  .app-pts{grid-template-columns:1fr}
+  .phones{gap:10px}
+  .phone{width:48%;padding:12px 10px;border-radius:20px}
+  .x-sec,.sec{padding:68px 5vw}
+  .fg,.stats{grid-template-columns:1fr}
+  .st{border-inline-end:0!important}
+  .bar{padding:12px 4vw}
+  .pill{display:none}
+  .dlg-in{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg id="ilg" viewBox="-1 -1 37.6 9" xmlns="http://www.w3.org/2000/svg" aria-label="AUDIRA">
+    <g class="il" id="il0"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="currentColor"/></g>
+    <g class="il" id="il1"><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+    <g class="il" id="il2"><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"/></g>
+    <g class="il" id="il3"><rect x="20.4" y="0" width="1.7" height="7" fill="currentColor"/></g>
+    <g class="il" id="il4"><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="currentColor"/></g>
+    <g class="il" id="il5"><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="var(--ac)"/></g>
+  </svg>
+  <div class="isub">الذكاء المالي والتكنولوجيا</div>
+</div>
+
+<header class="bar">
+  <a class="logo" href="#track" aria-label="AUDIRA">
+    <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+    <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+    <small>الذكاء المالي والتكنولوجيا</small>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a class="l" href="#services" data-sec="services">خدماتنا</a>
+    <a class="l" href="#smart-app" data-sec="smart-app">التطبيق الذكي</a>
+    <a class="l" href="#about" data-sec="about">من نحن</a>
+    <a class="l" href="#models" data-sec="models">نماذج التعاون</a>
+    <a class="l" href="#faq" data-sec="faq">الأسئلة</a>
+    <a class="pill" href="#contact">احجز استشارة مجانية</a>
+    <button class="lgb" type="button" id="lgb" aria-label="Language">EN</button>
+    <button class="tg" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <button class="mbt" type="button" id="mbt" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="قائمة الجوال" hidden>
+  <a class="ml" href="#services" data-sec="services">خدماتنا</a>
+  <a class="ml" href="#smart-app" data-sec="smart-app">التطبيق الذكي</a>
+  <a class="ml" href="#about" data-sec="about">من نحن</a>
+  <a class="ml" href="#models" data-sec="models">نماذج التعاون</a>
+  <a class="ml" href="#faq" data-sec="faq">الأسئلة</a>
+  <a class="btn" href="#contact">احجز استشارة مجانية</a>
+</nav>
+
+<section id="track">
+  <div class="stage">
+    <div class="glow"></div>
+    <canvas id="pf" aria-hidden="true"></canvas>
+    <canvas id="cv"></canvas>
+    <div class="caps">
+      <div class="cap on">
+        <div class="tag">AUDIRA · أوديرا</div>
+        <h1>الأرقام كثيرة.<br><em>الوضوح<svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1 8 C 18 1, 30 11, 48 5 S 80 2, 99 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></em> هو الناقص.</h1>
+        <p>نساعد الشركات على تنظيم الإدارة المالية، وفهم البيانات، وتطوير الحلول التقنية، وتوظيف الذكاء الاصطناعي لدعم الأداء واتخاذ القرار. مصر ودول مجلس التعاون الخليجي.</p>
+        <a class="hero-skip-inline" href="#services">استعرض خدماتنا ↓</a>
+      </div>
+      <div class="cap"><div class="tag">01 · الإدارة المالية والمحاسبية</div><h2>نظام مالي منظم</h2><p>إدارة وتنظيم العمليات والسجلات المالية، والتقارير، والتدفقات النقدية، والرقابة.</p></div>
+      <div class="cap"><div class="tag">02 · الخدمات والاستشارات الضريبية</div><h2>التزامات في موعدها</h2><p>إعداد الإقرارات ومتابعة الالتزامات والإجراءات الضريبية وفق المتطلبات المحلية.</p></div>
+      <div class="cap"><div class="tag">03 · تحليل البيانات وذكاء الأعمال</div><h2>بيانات تتحول إلى رؤية</h2><p>تقارير ولوحات معلومات ومؤشرات تدعم الإدارة في متابعة الأداء وفهم الاتجاهات.</p></div>
+      <div class="cap"><div class="tag">04 · التطبيقات والحلول المخصصة</div><h2>تطبيق مصمم لشركتك</h2><p>تقارير وتنبيهات بالتغيرات المهمة، ومساعد ذكي يجيب عن أسئلتك بلغتك.</p></div>
+      <div class="cap"><div class="tag">05 + 06 · التدريب والتخطيط</div><h2>فرق أقوى وخطط أوضح</h2><p><b>05 التدريب والتطوير:</b> برامج منظمة بشهادات إتمام وتدريب عملي مخصص للشركات.</p><p style="margin-top:8px"><b>06 الموازنات والتخطيط المالي:</b> تقدير الإيرادات والمصروفات وتحليل الانحرافات.</p><p style="margin-top:14px;color:var(--ac)">نخدم مصر ودول مجلس التعاون الخليجي.</p></div>
+    </div>
+    <a class="hero-skip-float" href="#services">استعرض خدماتنا ↓</a>
+    <div class="hint" id="hint">مرّر للأسفل</div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<main id="main">
+  <!-- 1. Services 3x2 Grid -->
+  <section class="x-sec" id="services">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">خدماتنا</div>
+        <h2>ستة مسارات. رؤية واحدة متكاملة.</h2>
+        <p>ست خدمات مترابطة، يمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card rv" data-svc="finance" tabindex="0" role="button" aria-label="الإدارة المالية والمحاسبية — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg></span>
+              <span class="svc-code">FINANCE / 01</span>
+            </div>
+            <h3>الإدارة المالية والمحاسبية</h3>
+            <p>نقدم خدمات المحاسبة والمالية للشركات، ويمكن تحديد نطاق الإدارة وفق طبيعة النشاط وحجم العمليات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="tax" style="--d:.05s" tabindex="0" role="button" aria-label="الخدمات والاستشارات الضريبية — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></svg></span>
+              <span class="svc-code">TAX / 02</span>
+            </div>
+            <h3>الخدمات والاستشارات الضريبية</h3>
+            <p>نساند العملاء في تنظيم ملفاتهم والتزاماتهم الضريبية ومتابعة الإجراءات ذات الصلة.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="analytics" style="--d:.1s" tabindex="0" role="button" aria-label="تحليل البيانات وذكاء الأعمال — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+              <span class="svc-code">ANALYTICS / 03</span>
+            </div>
+            <h3>تحليل البيانات وذكاء الأعمال</h3>
+            <p>نحوّل بيانات الشركة إلى تحليلات وتقارير تساعد الإدارة على متابعة الأداء وفهم الاتجاهات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="app" tabindex="0" role="button" aria-label="التطبيقات والحلول التقنية المخصصة — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+              <span class="svc-code">TECHNOLOGY / 04</span>
+            </div>
+            <h3>التطبيقات والحلول التقنية المخصصة</h3>
+            <p>نطور تطبيق أعمال مخصصاً لكل عميل وفق نشاطه واحتياجاته، ويرتبط ببيانات الشركة الفعلية.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="training" style="--d:.05s" tabindex="0" role="button" aria-label="التدريب والتطوير — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+              <span class="svc-code">ENABLEMENT / 05</span>
+            </div>
+            <h3>التدريب والتطوير</h3>
+            <p>برامج منظمة بمحتوى وأهداف واضحة وشهادات إتمام، وتدريب عملي مخصص للشركات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="budget" style="--d:.1s" tabindex="0" role="button" aria-label="إعداد الموازنات والتخطيط المالي — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <span class="svc-code">PLANNING / 06</span>
+            </div>
+            <h3>إعداد الموازنات والتخطيط المالي</h3>
+            <p>نساعد الشركات على بناء موازنات مالية وتشغيلية تربط الأهداف بالتنفيذ والمتابعة.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Smart App Showcase (#smart-app) -->
+  <section class="x-sec alt" id="smart-app">
+    <div class="x-w app-wrap">
+      <div class="rv">
+        <div class="x-k">تكنولوجيا مصممة لنشاطك</div>
+        <h2 class="x-t2">بيانات شركتك، في جيبك.</h2>
+        <p class="lead">نطور تطبيق جوال مخصص لكل شركة وفق طبيعة نشاطها واحتياجاتها، ويرتبط ببياناتها الفعلية من خلال التكاملات المتاحة. يمنح الإدارة وصولاً واضحاً للمؤشرات والتقارير، مع مساعد ذكي يفهم الأسئلة باللغة الطبيعية.</p>
+        <ul class="app-pts">
+          <li>متابعة الإيرادات والتحصيلات والمصروفات</li>
+          <li>عرض الأرباح ومؤشرات الأداء</li>
+          <li>تقارير تفصيلية ومجمعة</li>
+          <li>تنبيهات عند التغيرات المهمة</li>
+          <li>مساعد AI للإجابة والتحليل</li>
+          <li>صلاحيات حسب أدوار المستخدمين</li>
+        </ul>
+        <a class="btn" href="#contact" id="app-cta">ناقش تطبيق شركتك</a>
+      </div>
+
+      <div class="phones rv" style="--d:.1s" aria-label="معاينة تطبيق أوديرا الذكي">
+        <div class="phone">
+          <div class="ph-hd"><b>AUDIRA</b><small data-i18n-ph="notifs">SMART NOTIFICATIONS</small></div>
+          <div class="ph-nt">
+            <strong><span data-i18n-ph="n1t">مؤشر أداء جديد</span><i>✦</i></strong>
+            <span data-i18n-ph="n1d">راجع تغيراً مهماً في هامش التشغيل هذا الأسبوع</span>
+          </div>
+          <div class="ph-nt">
+            <strong><span data-i18n-ph="n2t">تقرير مجدول جاهز</span><i>▣</i></strong>
+            <span data-i18n-ph="n2d">تم إصدار ملخص التدفقات النقدية الشهري للإدارة</span>
+          </div>
+          <div class="ph-nt">
+            <strong><span data-i18n-ph="n3t">اسأل المساعد الذكي</span><i>◎</i></strong>
+            <span data-i18n-ph="n3d">احصل على إجابات فورية وتحليل من بياناتك بلغتك</span>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="ph-hd"><b>AUDIRA</b><small data-i18n-ph="bi">BUSINESS INTELLIGENCE</small></div>
+          <div class="ph-kpis">
+            <div class="ph-kpi"><small>REVENUE</small><b data-i18n-ph="k1">نظرة عامة</b></div>
+            <div class="ph-kpi"><small>EXPENSES</small><b data-i18n-ph="k2">تحليل البنود</b></div>
+            <div class="ph-kpi"><small>CASH FLOW</small><b data-i18n-ph="k3">متابعة السيولة</b></div>
+            <div class="ph-kpi"><small>PROFIT</small><b data-i18n-ph="k4">مؤشرات الربح</b></div>
+          </div>
+          <div class="ph-chart">
+            <svg viewBox="0 0 180 60" aria-hidden="true">
+              <rect x="8" y="16" width="24" height="40" rx="2" fill="var(--ac)" opacity=".55"/>
+              <rect x="42" y="8" width="24" height="48" rx="2" fill="var(--ac)" opacity=".85"/>
+              <rect x="76" y="24" width="24" height="32" rx="2" fill="var(--ac)" opacity=".5"/>
+              <rect x="110" y="12" width="24" height="44" rx="2" fill="var(--ac)" opacity=".9"/>
+              <rect x="144" y="18" width="24" height="38" rx="2" fill="var(--ac)" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="ph-ai">
+            <small>AI ASSISTANT</small>
+            <span data-i18n-ph="ai">اطرح أي سؤال حول إيرادات أو مصروفات شركتك...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Markets + About -->
+  <section class="x-mk">
+    <div class="x-mt rv"><div><small>EGYPT</small><b>مصر</b></div></div>
+    <div class="x-mt rv"><div><small>GULF COOPERATION COUNCIL</small><b>دول مجلس التعاون الخليجي</b></div></div>
+  </section>
+
+  <section class="x-sec" id="about">
+    <div class="x-w x-ab">
+      <div class="rv">
+        <div class="x-k">من نحن</div>
+        <div class="pq">نجمع بين الخبرة المالية والقدرات التقنية والتدريبية لتقديم حلول مترابطة.</div>
+        <p class="x-p x-ph">AUDIRA مجموعة للذكاء المالي والتكنولوجيا، تخدم الشركات في مصر ودول مجلس التعاون الخليجي.</p>
+        <p class="x-p">[نص تجريبي لقصة التأسيس: متى بدأت أوديرا، ولماذا، وما الذي رأيتَه في السوق ودفعك لإنشائها. يرجى كتابته بكلماتك.]</p>
+        <div class="x-team">
+          <h4>خبرات فريق AUDIRA</h4>
+          <p>يجمع الفريق بين تخصصات مالية ومحاسبية وتحليلية وتقنية وتدريبية، بما يتيح معالجة التحديات من أكثر من زاوية.</p>
+          <ul>
+            <li>المحاسبة والإدارة المالية والمراجعة والتحليل المالي.</li>
+            <li>البرمجة وتطوير التطبيقات والحلول التقنية.</li>
+            <li>الذكاء الاصطناعي وأتمتة العمليات والتدريب.</li>
+          </ul>
+          <p>مزيج من المؤهلات المهنية ضمن الفريق، إلى جانب المهارات العملية في <bdi>BI</bdi> والذكاء الاصطناعي وتطوير التطبيقات:</p>
+          <div class="x-q"><b>CPA</b><b>CFA</b><b>CMA</b><b>IFRS</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sectors -->
+  <section class="x-sec alt" id="sectors">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">القطاعات التي نخدمها</div>
+        <h2>خبرات في أنشطة اقتصادية متنوعة</h2>
+        <p>نكيّف الحلول وفق طبيعة كل نشاط.</p>
+      </div>
+      <div class="x-sg">
+        <div class="x-s rv"><b>01</b>الصناعة والتصنيع</div>
+        <div class="x-s rv"><b>02</b>التجارة والتوزيع</div>
+        <div class="x-s rv"><b>03</b>العقارات</div>
+        <div class="x-s rv"><b>04</b>المقاولات والإنشاءات</div>
+        <div class="x-s rv"><b>05</b>الخدمات والشركات المهنية</div>
+        <div class="x-s rv"><b>06</b>الاستثمار</div>
+        <div class="x-s rv"><b>07</b>تأجير السيارات</div>
+        <div class="x-s rv"><b>08</b>المطاعم والفنادق</div>
+        <div class="x-s rv"><b>09</b>الشركات الصغيرة والمتوسطة</div>
+        <div class="x-s rv"><b>10</b>الشركات الناشئة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Why AUDIRA (Stats & Testimonials) -->
+  <section class="x-sec" id="proof">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">لماذا أوديرا <span class="badge">أرقام تجريبية: يرجى التأكيد قبل النشر</span></div>
+        <h2>ما يمكن قياسه نضعه أمامك</h2>
+      </div>
+      <div class="stats rv">
+        <div class="st"><b>6</b><span>خدمات مترابطة</span></div>
+        <div class="st"><b>10</b><span>قطاعات نخدمها</span></div>
+        <div class="st"><b>25+</b><span>شركة تعمل معنا</span></div>
+        <div class="st"><b>150+</b><span>متدرب في برامجنا</span></div>
+      </div>
+      <div class="x-qg">
+        <div class="q rv"><p>«[نص شهادة العميل الأول: سطرين عن النتيجة التي حققتها أوديرا له.]»</p><small>[اسم العميل] · [المسمى] · [الشركة]</small></div>
+        <div class="q rv" style="--d:.05s"><p>«[نص شهادة العميل الثاني.]»</p><small>[اسم العميل] · [المسمى] · [الشركة]</small></div>
+        <div class="q rv" style="--d:.1s"><p>«[نص شهادة العميل الثالث.]»</p><small>[اسم العميل] · [المسمى] · [الشركة]</small></div>
+      </div>
+      <p class="note">كل الأرقام والشهادات هنا نماذج للعرض فقط، وليست بيانات حقيقية. استبدلها ببياناتك قبل النشر.</p>
+    </div>
+  </section>
+
+  <!-- 6. Engagement Models -->
+  <section class="x-sec alt" id="models">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">نماذج التعاون <span class="badge">الأسعار تجريبية: يرجى التأكيد قبل النشر</span></div>
+        <h2>نختار طريقة التعاون وفق نطاق العمل واحتياجاتك</h2>
+      </div>
+      <div class="x-mg">
+        <div class="x-m rv"><i>01</i><h3>اشتراك شهري</h3><p>للخدمات المستمرة.</p><div class="pr">[XXX]<small>USD</small></div></div>
+        <div class="x-m rv" style="--d:.05s"><i>02</i><h3>مشروع محدد</h3><p>بمخرجات ونطاق متفق عليه.</p><div class="pr">[XXX]<small>USD</small></div></div>
+        <div class="x-m rv" style="--d:.1s"><i>03</i><h3>شراكة سنوية</h3><p>طويلة الأجل.</p><div class="pr">[XXX]<small>USD</small></div></div>
+        <div class="x-m rv" style="--d:.15s"><i>04</i><h3>خدمات عند الطلب</h3><p>حسب الحاجة.</p><div class="pr">[XXX]<small>USD</small></div></div>
+      </div>
+      <div class="x-fu-bar rv">
+        <div class="x-fu">
+          <h4>متابعة مستمرة</h4>
+          <p>يمكن أن يشمل التعاون تقارير أداء دورية، ودعماً فنياً، وتطويراً مستمراً للحلول، واستشارات مالية وإدارية وفق الاتفاق.</p>
+        </div>
+        <a class="btn" href="https://wa.me/201020837672?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%AF%D9%8A%D8%B1%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%D8%A7%D9%84%D8%A3%D9%86%D8%B3%D8%A8%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A." target="_blank" rel="noopener">اسألنا عن النموذج المناسب</a>
+      </div>
+      <p class="note">الأسعار [XXX] علامات مكان، وليست عرضًا حقيقيًا. تُحدَّد الأسعار الفعلية قبل النشر.</p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap faqw rv">
+      <div>
+        <div class="k"><b>06</b>الأسئلة الشائعة</div>
+        <div class="big">قبل أن تسأل، ربما تجد الجواب هنا</div>
+      </div>
+      <div>
+        <details open><summary>أين تعملون؟</summary><p>نخدم الشركات في مصر ودول مجلس التعاون الخليجي.</p></details>
+        <details><summary>هل يمكن الاستفادة من خدمة واحدة فقط؟</summary><p>نعم. خدماتنا مترابطة، ويمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل.</p></details>
+        <details><summary>ما الأدوات التي تعملون بها؟</summary><p><bdi>Excel</bdi> المتقدم، <bdi>Power BI</bdi>، <bdi>SQL</bdi>، <bdi>Python</bdi> وأدوات الذكاء الاصطناعي.</p></details>
+        <details><summary>هل التطبيق المخصص يعرض بياناتنا لحظة بلحظة؟</summary><p>التطبيق يرتبط ببيانات الشركة بحسب إعدادات التكامل المتفق عليها. وتحديث البيانات الفوري يعتمد على مصادر البيانات والتكاملات وإعدادات النظام لديكم.</p></details>
+        <details><summary>هل تمثلونا أمام الجهات الضريبية؟</summary><p>التمثيل يتم وفق التراخيص والاشتراطات المعمول بها في كل دولة. تقديم الخدمات الضريبية والتمثيل يخضع للقوانين ومتطلبات الترخيص والتفويض في الدولة المعنية.</p></details>
+        <details><summary>كيف تُحدَّد الأسعار؟</summary><p>نختار طريقة التعاون وفق نطاق العمل واحتياجاتك: اشتراك شهري أو مشروع محدد أو شراكة سنوية أو خدمات عند الطلب.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Open CTA -->
+  <section class="cta2 rv" aria-labelledby="cta-title">
+    <div class="in">
+      <div class="cta-copy">
+        <div class="x-k">الخطوة التالية</div>
+        <h2 class="disp" id="cta-title">لنبدأ بمحادثة <em>واضحة</em>.</h2>
+        <p class="cta-sub">شاركنا التحدي الحالي في شركتك — وسنقترح عليك نطاق العمل الأنسب في المحاسبة، التحليل المالي، أو الحلول التقنية.</p>
+        <div class="cta-meta"><span>مصر ودول مجلس التعاون الخليجي</span><span>رد مباشر عبر واتساب أو البريد</span></div>
+      </div>
+      <div class="cta-act">
+        <a class="btn" href="https://wa.me/201020837672?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%AF%D9%8A%D8%B1%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84." target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <a class="btn o" href="#contact">أو املأ نموذج التواصل</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Contact -->
+  <section class="sec" id="contact">
+    <div class="wrap ct rv">
+      <div>
+        <div class="k"><b>07</b>تواصل معنا</div>
+        <div class="big">ابدأ بمحادثة، والباقي يتضح</div>
+        <p class="lead">أخبرنا عن شركتك وما تحتاجه، ونقترح عليك نطاق التعاون المناسب.</p>
+        <div class="cards">
+          <a class="cc" href="https://wa.me/201020837672?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%A3%D9%88%D8%AF%D9%8A%D8%B1%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+            <span><small>واتساب</small><b class="ltr">+20 01020837672</b></span>
+          </a>
+          <a class="cc" href="mailto:info@audiraeg.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20-%20AUDIRA">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span><small>البريد الإلكتروني</small><b class="ltr">info@audiraeg.com</b></span>
+          </a>
+          <div class="cc">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <span><small>نخدم</small><b>مصر ودول مجلس التعاون الخليجي</b></span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="cform" novalidate>
+        <div class="fr">
+          <div><label for="f1">الاسم<span class="req" aria-hidden="true">*</span></label><input id="f1" name="name" type="text" autocomplete="name" required placeholder="اسمك"></div>
+          <div><label for="f2">الشركة</label><input id="f2" name="company" type="text" autocomplete="organization" placeholder="اسم الشركة"></div>
+        </div>
+        <div class="fr">
+          <div><label for="f3">رقم الهاتف أو الإيميل<span class="req" aria-hidden="true">*</span></label><input id="f3" name="contact" type="text" autocomplete="email" required placeholder="للتواصل معك"></div>
+          <div>
+            <label for="f4">أحتاج إلى</label>
+            <select id="f4" name="service">
+              <option value="استشارة مالية">استشارة مالية</option>
+              <option value="الإدارة المالية والمحاسبية">الإدارة المالية والمحاسبية</option>
+              <option value="خدمات ضريبية">خدمات ضريبية</option>
+              <option value="تحليل بيانات وذكاء أعمال">تحليل بيانات وذكاء أعمال</option>
+              <option value="تطبيق أو حل مخصص">تطبيق أو حل مخصص</option>
+              <option value="تدريب لفريقي">تدريب لفريقي</option>
+              <option value="موازنات وتخطيط مالي">موازنات وتخطيط مالي</option>
+            </select>
+          </div>
+        </div>
+        <label for="f5">رسالتك</label>
+        <textarea id="f5" name="message" placeholder="اكتب نبذة قصيرة عن شركتك وما تحتاجه"></textarea>
+        <div class="ferr" id="ferr" role="alert" aria-live="polite"></div>
+        <div class="acts">
+          <button class="btn" id="fwa" type="submit">احجز استشارتك المجانية عبر واتساب</button>
+          <button class="btn o" id="fml" type="button">أو عبر البريد</button>
+        </div>
+        <p class="note">يمكنك الإرسال مباشرة عبر البريد الإلكتروني أو فتح رسالة جاهزة في واتساب.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Service Detail Modal -->
+<dialog id="svc-modal" class="svc-dlg" aria-labelledby="dlg-title">
+  <div class="dlg-in">
+    <div class="dlg-head">
+      <span class="dlg-k" id="dlg-k">AUDIRA / SERVICE DETAIL</span>
+      <button class="dlg-x" type="button" id="dlg-close" aria-label="إغلاق">×</button>
+    </div>
+    <h3 class="dlg-title" id="dlg-title"></h3>
+    <p class="dlg-desc" id="dlg-desc"></p>
+    <div class="dlg-sec">
+      <h4 id="dlg-scope-lbl">نطاق العمل</h4>
+      <ul class="dlg-list" id="dlg-list"></ul>
+    </div>
+    <div class="dlg-sec" id="dlg-deliv-wrap">
+      <h4 id="dlg-deliv-lbl">المخرجات المتوقعة</h4>
+      <p id="dlg-deliv" style="color:var(--mut);font-size:.94rem;line-height:1.8"></p>
+      <div class="dlg-tools" id="dlg-tools"></div>
+    </div>
+    <div class="dlg-note" id="dlg-note" hidden></div>
+    <div class="dlg-foot">
+      <button class="btn" type="button" id="dlg-cta">ناقش هذه الخدمة معنا</button>
+      <a class="btn o" id="dlg-wa" href="https://wa.me/201020837672" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="fbig">
+          <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+          <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+        </div>
+        <p class="ab"><span dir="ltr" style="display:block;text-align:right;unicode-bidi:isolate">AUDIRA · Financial Intelligence &amp; Technology Group<br>Intelligence That Empowers Business</span><span style="display:block;margin-top:10px">خدمات مالية وتقنية لشركات مصر ودول مجلس التعاون الخليجي.</span></p>
+      </div>
+      <div><h5>الصفحة</h5><a href="#services">خدماتنا</a><a href="#smart-app">التطبيق الذكي</a><a href="#about">من نحن</a><a href="#models">نماذج التعاون</a><a href="#faq">الأسئلة الشائعة</a></div>
+      <div><h5>الخدمات</h5><a href="#services">الإدارة المالية والمحاسبية</a><a href="#services">الخدمات الضريبية</a><a href="#services">تحليل البيانات وذكاء الأعمال</a><a href="#services">التطبيقات المخصصة</a><a href="#services">التدريب والتطوير</a><a href="#services">الموازنات والتخطيط</a></div>
+      <div><h5>تواصل</h5><a href="#contact">احجز استشارة مجانية</a><a href="https://wa.me/201020837672" target="_blank" rel="noopener">+20 01020837672</a><a href="mailto:info@audiraeg.com">info@audiraeg.com</a><a>مصر ودول مجلس التعاون الخليجي</a></div>
+    </div>
+    <div class="fb"><span dir="ltr">AUDIRA · Financial Intelligence &amp; Technology Group © 2026</span><span>جميع الحقوق محفوظة</span></div>
+  </div>
+</footer>
+
+<button id="btt" type="button" aria-label="العودة للأعلى" title="العودة للأعلى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+/* 1. Hero Interactive Canvas */
+(function(){
+  var cv=document.getElementById('cv'),track=document.getElementById('track');
+  if(!cv||!track)return;
+  var ctx=cv.getContext('2d'),caps=[].slice.call(document.querySelectorAll('.cap')),dots=[].slice.call(document.querySelectorAll('.dots i')),hint=document.getElementById('hint');
+  var C={};function rc(){var cs=getComputedStyle(document.documentElement);C.t=cs.getPropertyValue('--cvt').trim();C.a=cs.getPropertyValue('--cvA').trim();C.b=cs.getPropertyValue('--cvb').trim();C.n=cs.getPropertyValue('--cvn').trim();C.i=cs.getPropertyValue('--cvi').trim()}rc();window.addEventListener('themechange',rc);
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var V="128,400|37%|−1,310|15%|فاتورة|INV-0412|ذمم|كشف بنك|61,000|8.2%|ضريبة|−240|7,900|VAT|زكاة|3,150|عُهدة|12,640|5%|قيد|−85|41,200|تسوية|11%|9,870|ميزانية|−4,020|رواتب|1,205|WPS|86,300|−610|موردين|2,015|عملاء|340|IFRS|58,700|−1,980|IBAN|4,400|مصروفات|73,150|−90|إيرادات|19|6,260|نقد".split('|');
+  var VE=V.map(function(w){var M={"فاتورة":"Invoice","ذمم":"A/R","كشف بنك":"Bank stmt","ضريبة":"Tax","زكاة":"Zakat","عُهدة":"Petty cash","قيد":"Journal","تسوية":"Settlement","رواتب":"Payroll","موردين":"Vendors","عملاء":"Clients","مصروفات":"Expenses","إيرادات":"Revenue","نقد":"Cash","ميزانية":"Budget"};return M[w]||w});
+  function LT(){return document.documentElement.dir=="ltr"}
+  var N=48,HT=[2,3,3,4,3,4,5,4,5,6,5,4],slots=[],ANOM=23;
+  HT.forEach(function(h,m){for(var k=0;k<h;k++)slots.push([m,k])});
+  var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+  var rp=[];for(var i=0;i<N;i++)rp.push([rnd(),rnd(),rnd()*6.28,.5+rnd()]);
+  var CITY=[["الرياض",.5,.42],["القاهرة",.1,.36],["مسقط",.9,.7],["الدوحة",.72,.5],["الكويت",.62,.14]],CITYE=["Riyadh","Cairo","Muscat","Doha","Kuwait"];
+  var W=0,H=0,R,T,BW,BH,narrow,base,cw,bh,dpr=1;
+  function layout(force){
+    var nw=cv.clientWidth,nh=cv.clientHeight,nd=Math.min(window.devicePixelRatio||1,2);
+    if(!nw||!nh)return;if(!force&&nw===W&&nh===H&&nd===dpr)return;
+    dpr=nd;W=nw;H=nh;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    narrow=W<760;
+    R=narrow?{x:W*.07,y:H*.14,w:W*.86,h:H*.4}:{x:LT()?W*.37:W*.05,y:H*.17,w:W*.58,h:H*.66};
+    var lt=LT(),cwid=Math.min(W*.3,400),capL=lt?W*.06+cwid+48:40,capR=lt?W-40:W-W*.06-cwid-48,yMin=112,yMax=narrow?Math.max(152,H*.44):H-114;
+    cw=R.w/12;bh=Math.min(R.h*.1,26);base=R.y+R.h*.88;
+    BW=[5,5,5,cw*.62,cw*.62,6];BH=[5,5,5,bh*.8,bh*.8,6];T=[[],[],[],[],[],[]];
+    for(var i=0;i<N;i++){
+      var m=slots[i][0],k=slots[i][1],bx=lt?R.x+(m+.5)*cw:R.x+R.w-(m+.5)*cw;
+      T[0].push([narrow?36+rp[i][0]*Math.max(40,W-72):capL+rp[i][0]*Math.max(40,capR-capL),yMin+rp[i][1]*Math.max(20,yMax-yMin)]);
+      T[1].push([lt?R.x+(i%6+.5)*R.w/6:R.x+R.w-(i%6+.5)*R.w/6,R.y+(Math.floor(i/6)+.5)*R.h/8]);
+      T[2].push([bx,R.y+R.h*.28+k*R.h*.11]);
+      T[3].push([bx,base-(k+.5)*bh]);
+      T[4].push([bx,base-(k+.5)*bh-(i==ANOM?bh*2.6:0)]);
+      var c=CITY[i%5],r=R.h*.035*(.4+(i%7)/7);
+      T[5].push([R.x+c[1]*R.w+Math.cos(i*2.4)*r,R.y+c[2]*R.h+Math.sin(i*2.4)*r]);
+    }
+  }
+  function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  var cur=0,tgt=0,active=-1;
+  function prog(){var r=track.getBoundingClientRect(),d=r.height-window.innerHeight;if(d<=0)return 0;var v=-r.top/d;return isFinite(v)?Math.max(0,Math.min(1,v))*5:0}
+  function draw(t){
+    var lt=LT();ctx.clearRect(0,0,W,H);
+    var a=Math.max(0,Math.min(4,Math.floor(cur)||0)),f=cur-a,e=sm(f);
+    function A(r){return r[a]+(r[a+1]-r[a])*e}
+    var fs=narrow?11:13,i,x,y,p,q;
+    var lineA=A([0,1,0,0,0,0]);
+    if(lineA>.01){ctx.strokeStyle="rgba("+C.t+","+(.2*lineA)+")";ctx.lineWidth=1;for(i=0;i<=8;i++){y=R.y+i*R.h/8;ctx.beginPath();ctx.moveTo(R.x,y);ctx.lineTo(R.x+R.w,y);ctx.stroke()}}
+    var gA=A([0,0,0,1,.8,0]);
+    if(gA>.01){ctx.strokeStyle="rgba("+C.t+","+(.35*gA)+")";ctx.beginPath();ctx.moveTo(R.x,base+3);ctx.lineTo(R.x+R.w,base+3);ctx.stroke()}
+    var mA=A([0,0,1,.8,.4,0]);
+    if(mA>.01){var ly=R.y+R.h*.16+(base+20-(R.y+R.h*.16))*sm(cur-2);ctx.fillStyle="rgba("+C.t+","+mA+")";ctx.font="300 "+(narrow?9:11)+"px Barlow,Cairo,sans-serif";ctx.textAlign="center";for(i=0;i<12;i++)ctx.fillText((i<9?"0":"")+(i+1),lt?R.x+(i+.5)*cw:R.x+R.w-(i+.5)*cw,ly)}
+    var nA=A([0,0,0,1,1,0]);
+    if(nA>.01){ctx.fillStyle="rgba("+C.t+","+(.7*nA)+")";ctx.font="300 11px Barlow,Cairo,sans-serif";ctx.textAlign="center";ctx.fillText(lt?"Illustration only, not client data":"رسم توضيحي — وليس بيانات عميل",R.x+R.w/2,R.y+R.h+12)}
+    var cA=A([0,0,0,0,0,1]);
+    if(cA>.01){var C0=CITY[0];ctx.strokeStyle="rgba("+C.a+","+(.35*cA)+")";for(i=1;i<5;i++){ctx.beginPath();ctx.moveTo(R.x+C0[1]*R.w,R.y+C0[2]*R.h);ctx.lineTo(R.x+CITY[i][1]*R.w,R.y+CITY[i][2]*R.h);ctx.stroke()}ctx.fillStyle="rgba("+C.i+","+cA+")";ctx.font="500 "+(narrow?12:14)+"px Barlow,Cairo,sans-serif";ctx.textAlign="center";for(i=0;i<5;i++)ctx.fillText(lt?CITYE[i]:CITY[i][0],R.x+CITY[i][1]*R.w,R.y+CITY[i][2]*R.h-R.h*.075)}
+    var amp=calm?0:A([8,1.5,0,0,0,0]),st=t,mob=innerWidth<700,ta=A([.42,.85,.65,0,0,0])*(mob?0:.62),taMob=mob&&cur<1?.24*(1-sm(cur)):0,ba=A([0,0,.4,1,1,.85]),bw=A(BW),bhh=A(BH),aw=sm(cur-3)*(1-sm(cur-4)),ax=0,ay=0;
+    for(i=0;i<N;i++){
+      p=T[a][i];q=T[a+1][i];x=p[0]+(q[0]-p[0])*e;y=p[1]+(q[1]-p[1])*e;
+      if(amp>.05){x+=Math.sin(st*rp[i][3]+rp[i][2])*amp;y+=Math.cos(st*rp[i][3]*.8+rp[i][2])*amp}
+      var an=i==ANOM,dim=an?1:1-.55*aw,ita=mob?((i%6==0)?taMob:0):(cur<1?(i%3==0?ta:(i%3!=2||an?ta*sm(cur):0)):(an||i%3!=2?ta:0));
+      var lm=document.documentElement.getAttribute("data-theme")==="light",tCol=lm?C.a:"212,172,70",tMul=lm&&cur<1?1.65:1;
+      if(ita>.01){ctx.fillStyle="rgba("+tCol+","+Math.min(1,ita*tMul*dim)+")";ctx.font="400 "+Math.round(fs*(.85+rp[i][3]*.45))+"px Barlow,Cairo,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((lt?VE:V)[i],x,y)}
+      if(ba>.01){ctx.fillStyle=an&&aw>.02?"rgba("+C.n+","+ba+")":"rgba("+C.b+","+(ba*dim)+")";ctx.fillRect(x-bw/2,y-bhh/2,bw,bhh)}
+      if(an){ax=x;ay=y}
+    }
+    if(aw>.05){var pr=14+4*Math.sin(t*4);ctx.strokeStyle="rgba("+C.n+","+(aw*.8)+")";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ax,ay,pr,0,6.283);ctx.stroke();ctx.fillStyle="rgba("+C.n+","+aw+")";ctx.font="500 12px Barlow,Cairo,sans-serif";ctx.textAlign="center";ctx.fillText(lt?"Variance needs review":"انحراف يحتاج مراجعة",ax,ay-28)}
+  }
+  var lastMs=0;
+  function frame(ms){
+    if(!lastMs)lastMs=ms;var dt=Math.min(.05,Math.max(.001,(ms-lastMs)/1000));lastMs=ms;var k=1-Math.exp(-6*dt);
+    tgt=prog();cur=calm?tgt:cur+(tgt-cur)*k;if(Math.abs(tgt-cur)<.0005)cur=tgt;draw(ms/1000);
+    var n=Math.round(cur);
+    if(n!==active){active=n;caps.forEach(function(c,i){c.classList.toggle('on',i===n)});dots.forEach(function(d,i){d.classList.toggle('on',i===n)})}
+    if(hint)hint.style.opacity=cur>.25?0:1;
+  }
+  layout(true);window.addEventListener('resize',function(){layout(false)});window.addEventListener('langchange',function(){layout(true)});
+  var cvOn=true,cvRaf=0;function loop(ms){if(!cvOn){cvRaf=0;return}frame(ms);cvRaf=requestAnimationFrame(loop)}
+  if('IntersectionObserver'in window){var tio=new IntersectionObserver(function(es){cvOn=es[0].isIntersecting;if(cvOn&&!cvRaf)cvRaf=requestAnimationFrame(loop)},{threshold:0});tio.observe(track)}
+  cvRaf=requestAnimationFrame(loop);
+})();
+
+/* 2. Reveal on Scroll & Scroll-Spy Active Nav */
+(function(){
+  if('IntersectionObserver'in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('v');io.unobserve(en.target)}})},{threshold:.15});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+    var secs=['services','smart-app','about','models','faq'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+    var links=[].slice.call(document.querySelectorAll('.nav a[data-sec], .mnav a[data-sec]'));
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          var id=en.target.id;
+          links.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-sec')===id)});
+        }
+      });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    secs.forEach(function(s){spy.observe(s)});
+  }else{[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('v')})}
+})();
+
+/* 3. Service Detail Modal (<dialog>) */
+(function(){
+  var SVC={
+    finance:{
+      code:'FINANCE / 01',
+      select:'الإدارة المالية والمحاسبية',
+      ar:{
+        title:'الإدارة المالية والمحاسبية',
+        desc:'نقدم خدمات المحاسبة والمالية للشركات، ويمكن تحديد نطاق الإدارة وفق طبيعة النشاط وحجم العمليات.',
+        scope:[
+          'مسك الدفاتر والسجلات المالية.',
+          'إدارة حسابات العملاء والموردين والتحصيلات والمدفوعات.',
+          'متابعة الخزينة والبنوك والتدفقات النقدية.',
+          'إعداد الرواتب ومستحقات العاملين.',
+          'إعداد القوائم والتقارير المالية.',
+          'إعداد الموازنات وتحليل التكاليف والربحية.',
+          'مراجعة العمليات وتعزيز الرقابة الداخلية.'
+        ],
+        deliv:'قوائم وتقارير مالية دورية، سجل محاسبي منظم، وتدفقات نقدية واضحة تدعم الرقابة.',
+        note:''
+      },
+      en:{
+        title:'Financial management & accounting',
+        desc:'We provide accounting and finance services for companies, with the scope set by the nature of the business and the volume of operations.',
+        scope:[
+          'Bookkeeping and financial records.',
+          'Managing customer and supplier accounts, collections and payments.',
+          'Monitoring treasury, banks and cash flow.',
+          'Preparing payroll and employee entitlements.',
+          'Preparing financial statements and reports.',
+          'Preparing budgets and analyzing costs and profitability.',
+          'Reviewing operations and strengthening internal controls.'
+        ],
+        deliv:'Periodic financial statements, organized accounting records, and clear cash flow visibility.',
+        note:''
+      }
+    },
+    tax:{
+      code:'TAX / 02',
+      select:'خدمات ضريبية',
+      ar:{
+        title:'الخدمات والاستشارات الضريبية',
+        desc:'نساند العملاء في تنظيم ملفاتهم والتزاماتهم الضريبية ومتابعة الإجراءات ذات الصلة.',
+        scope:[
+          'إعداد الإقرارات الضريبية.',
+          'خدمات ضريبة القيمة المضافة وضرائب الدخل.',
+          'متابعة الالتزامات والمواعيد الضريبية.',
+          'التخطيط والاستشارات الضريبية.',
+          'التقديم الإلكتروني ومتابعة الإجراءات.',
+          'التمثيل أمام الجهات الضريبية وفق التراخيص والاشتراطات المعمول بها في كل دولة.'
+        ],
+        deliv:'ملفات وإقرارات معدة، متابعة للمواعيد والالتزامات، ورؤية أوضح للموقف الضريبي.',
+        note:'تنبيه تنظيمي: تقديم الخدمات الضريبية والتمثيل يخضع للقوانين ومتطلبات الترخيص والتفويض في الدولة المعنية.'
+      },
+      en:{
+        title:'Tax services & advisory',
+        desc:'We support clients in organizing their tax files and obligations and following the related procedures.',
+        scope:[
+          'Preparing tax returns.',
+          'VAT and income tax services.',
+          'Tracking tax obligations and deadlines.',
+          'Tax planning and advisory.',
+          'Electronic filing and follow-up of procedures.',
+          'Representation before tax authorities under the licenses and requirements applicable in each country.'
+        ],
+        deliv:'Prepared tax files and returns, deadline tracking, and clearer compliance visibility.',
+        note:'Regulatory note: providing tax services and representation is subject to the laws and the licensing and authorization requirements of the country concerned.'
+      }
+    },
+    analytics:{
+      code:'ANALYTICS / 03',
+      select:'تحليل بيانات وذكاء أعمال',
+      ar:{
+        title:'تحليل البيانات وذكاء الأعمال',
+        desc:'نحوّل بيانات الشركة إلى تحليلات وتقارير تساعد الإدارة على متابعة الأداء وفهم الاتجاهات.',
+        scope:[
+          'تحليل الإيرادات والمبيعات والمصروفات.',
+          'تحليل التكاليف والربحية والتدفقات النقدية.',
+          'تقارير مقارنة الموازنة بالمتحقق وتحليل الانحرافات.',
+          'لوحات معلومات ومؤشرات أداء وتقارير تنفيذية.'
+        ],
+        deliv:'لوحات مؤشرات تفاعلية وتقارير تنفيذية متجددة تربط الأرقام بقرارات الإدارة.',
+        tools:['Excel','Power BI','SQL','Python','AI'],
+        note:''
+      },
+      en:{
+        title:'Data analytics & business intelligence',
+        desc:'We turn company data into analysis and reports that help management track performance and understand trends.',
+        scope:[
+          'Analysis of revenue, sales and expenses.',
+          'Analysis of costs, profitability and cash flow.',
+          'Budget-versus-actual reports and variance analysis.',
+          'Dashboards, KPIs and executive reports.'
+        ],
+        deliv:'Interactive KPI dashboards and executive reports connecting numbers to management decisions.',
+        tools:['Excel','Power BI','SQL','Python','AI'],
+        note:''
+      }
+    },
+    app:{
+      code:'TECHNOLOGY / 04',
+      select:'تطبيق أو حل مخصص',
+      ar:{
+        title:'التطبيقات والحلول التقنية المخصصة',
+        desc:'نطور تطبيق أعمال مخصصاً لكل عميل وفق نشاطه واحتياجاته، ويرتبط ببيانات الشركة الفعلية بحسب إعدادات التكامل المتفق عليها.',
+        scope:[
+          'عرض الإيرادات والتحصيلات والأرباح والمصروفات.',
+          'عرض بيانات الشركة في تقارير مجمعة وتفصيلية.',
+          'إشعارات بالتغيرات والأحداث المهمة.',
+          'مساعد ذكي يتفاعل باللغة الطبيعية للوصول إلى المعلومات والإجابة عن الأسئلة.',
+          'تحليل البيانات وإنشاء التقارير آلياً وإرسال التنبيهات.',
+          'يمكن إضافة تنفيذ إجراءات محددة عند الحاجة، وفق إعدادات النظام وصلاحيات المستخدمين.'
+        ],
+        deliv:'تطبيق جوال وويب مخصص مرتبط ببيانات شركتك الفعلية مع مساعد ذكي وصلاحيات أدوار.',
+        note:'تحديث البيانات الفوري يعتمد على مصادر البيانات والتكاملات وإعدادات النظام لدى العميل.'
+      },
+      en:{
+        title:'Custom applications & technology solutions',
+        desc:'We build a business application tailored to each client’s activity and needs, connected to the company’s actual data according to the agreed integration settings.',
+        scope:[
+          'Viewing revenue, collections, profit and expenses.',
+          'Presenting company data in summary and detailed reports.',
+          'Notifications of important changes and events.',
+          'A smart assistant that works in natural language to find information and answer questions.',
+          'Automated data analysis, report generation and alerts.',
+          'Specific actions can be added when needed, according to system settings and user permissions.'
+        ],
+        deliv:'Tailored business app connected to your actual data with AI assistant and role-based access.',
+        note:'Real-time data updates depend on the data sources, integrations and system settings on the client side.'
+      }
+    },
+    training:{
+      code:'ENABLEMENT / 05',
+      select:'تدريب لفريقي',
+      ar:{
+        title:'التدريب والتطوير',
+        desc:'نقدم مسارين للتدريب: برامج منظمة بمحتوى وأهداف واضحة وشهادات إتمام، وتدريب عملي مخصص للشركات وفق احتياجاتها.',
+        scope:[
+          'الذكاء الاصطناعي في الأعمال اليومية والإدارة المالية.',
+          'Excel المتقدم، Power BI، SQL، Python، وتحليل البيانات.',
+          'إعداد التقارير ولوحات المعلومات.',
+          'أتمتة سير العمل والعمليات.',
+          'استخدام الذكاء الاصطناعي في الإدارة واتخاذ القرار.',
+          'تطوير حلول الذكاء الاصطناعي داخل الشركات.'
+        ],
+        deliv:'برامج تدريبية عملية مع شهادات إتمام وتطبيق مباشر على ملفات وسير عمل الشركة.',
+        tools:['Excel','Power BI','SQL','Python','AI'],
+        note:''
+      },
+      en:{
+        title:'Training & development',
+        desc:'Two training tracks: structured programs with clear content, goals and completion certificates, and hands-on training tailored to each company.',
+        scope:[
+          'AI in everyday work and financial management.',
+          'Advanced Excel, Power BI, SQL, Python, and data analysis.',
+          'Building reports and dashboards.',
+          'Automating workflows and operations.',
+          'Using AI in management and decision-making.',
+          'Developing AI solutions inside companies.'
+        ],
+        deliv:'Hands-on training programs with completion certificates tailored to company workflows.',
+        tools:['Excel','Power BI','SQL','Python','AI'],
+        note:''
+      }
+    },
+    budget:{
+      code:'PLANNING / 06',
+      select:'موازنات وتخطيط مالي',
+      ar:{
+        title:'إعداد الموازنات والتخطيط المالي',
+        desc:'نساعد الشركات على بناء موازنات مالية وتشغيلية تربط الأهداف بالتنفيذ والمتابعة.',
+        scope:[
+          'تقدير الإيرادات والمصروفات.',
+          'إعداد الموازنات التشغيلية والمالية.',
+          'تحديد الأهداف والمؤشرات المالية.',
+          'مقارنة النتائج الفعلية بالمخطط وتحليل الانحرافات.'
+        ],
+        deliv:'نماذج موازنات تشغيلية ومالية وتقارير متابعة دورية لتحليل الانحرافات.',
+        note:''
+      },
+      en:{
+        title:'Budgeting & financial planning',
+        desc:'We help companies build financial and operating budgets that tie goals to execution and follow-up.',
+        scope:[
+          'Estimating revenues and expenses.',
+          'Preparing operating and financial budgets.',
+          'Setting financial goals and indicators.',
+          'Comparing actual results with plan and analyzing variances.'
+        ],
+        deliv:'Operating and financial budget models with periodic variance analysis reports.',
+        note:''
+      }
+    }
+  };
+
+  var dlg=document.getElementById('svc-modal'),currentKey='finance',lastFocus=null;
+  if(!dlg)return;
+  var dk=document.getElementById('dlg-k'),dt=document.getElementById('dlg-title'),dd=document.getElementById('dlg-desc'),
+      dl=document.getElementById('dlg-list'),dv=document.getElementById('dlg-deliv'),dtools=document.getElementById('dlg-tools'),
+      dn=document.getElementById('dlg-note'),dcta=document.getElementById('dlg-cta'),dwa=document.getElementById('dlg-wa'),
+      dsl=document.getElementById('dlg-scope-lbl'),ddl=document.getElementById('dlg-deliv-lbl');
+
+  function render(key){
+    currentKey=key;
+    var item=SVC[key];if(!item)return;
+    var en=document.documentElement.lang==='en';
+    var copy=en?item.en:item.ar;
+    dk.textContent='AUDIRA / '+item.code;
+    dt.textContent=copy.title;
+    dd.textContent=copy.desc;
+    dsl.textContent=en?'Scope of work':'نطاق العمل';
+    ddl.textContent=en?'Expected deliverables':'المخرجات المتوقعة';
+    dcta.textContent=en?'Discuss this service with us':'ناقش هذه الخدمة معنا';
+    dwa.textContent=en?'Chat on WhatsApp':'تواصل عبر واتساب';
+    dl.innerHTML='';
+    copy.scope.forEach(function(s){var li=document.createElement('li');li.textContent=s;dl.appendChild(li)});
+    dv.textContent=copy.deliv;
+    dtools.innerHTML='';
+    if(item.tools){item.tools.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;dtools.appendChild(sp)})}
+    if(copy.note){dn.textContent=copy.note;dn.hidden=false}else{dn.hidden=true}
+    var msg=en?('Hello AUDIRA, I would like to discuss: '+copy.title):('مرحبًا أوديرا، أرغب في مناقشة خدمة: '+copy.title);
+    dwa.href='https://wa.me/201020837672?text='+encodeURIComponent(msg);
+  }
+
+  function openModal(key,trigger){
+    lastFocus=trigger||document.activeElement;
+    render(key);
+    if(typeof dlg.showModal==='function')dlg.showModal();
+    else dlg.setAttribute('open','');
+  }
+  function closeModal(){
+    if(typeof dlg.close==='function')dlg.close();
+    else dlg.removeAttribute('open');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+
+  [].forEach.call(document.querySelectorAll('.svc-card'),function(card){
+    card.addEventListener('click',function(){openModal(card.getAttribute('data-svc'),card)});
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(card.getAttribute('data-svc'),card)}});
+  });
+  document.getElementById('dlg-close').addEventListener('click',closeModal);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeModal()});
+  dcta.addEventListener('click',function(){
+    var item=SVC[currentKey];
+    closeModal();
+    var sel=document.getElementById('f4');
+    if(sel&&item){sel.value=item.select;sel.dispatchEvent(new Event('change'))}
+    var ct=document.getElementById('contact');
+    if(ct)ct.scrollIntoView({behavior:'smooth'});
+  });
+  var appCta=document.getElementById('app-cta');
+  if(appCta){
+    appCta.addEventListener('click',function(){
+      var sel=document.getElementById('f4');
+      if(sel){sel.value='تطبيق أو حل مخصص';sel.dispatchEvent(new Event('change'))}
+    });
+  }
+  window.addEventListener('langchange',function(){if(dlg.open)render(currentKey)});
+})();
+
+/* 4. Theme, Form & WhatsApp */
+(function(){
+  var d=document.documentElement,t=null;
+  try{t=localStorage.getItem('audira-theme')}catch(e){}
+  if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+  function set(v){
+    d.setAttribute('data-theme',v);
+    var mc=document.querySelector('meta[name="theme-color"]');
+    if(mc)mc.setAttribute('content',v==='light'?'#F6F4EE':'#0A0E18');
+    try{localStorage.setItem('audira-theme',v)}catch(e){}
+    window.dispatchEvent(new Event('themechange'));
+  }
+  set(t);
+  [].forEach.call(document.querySelectorAll('.tg'),function(b){b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='light'?'dark':'light')})});
+
+  var cf=document.getElementById('cform'),fe=document.getElementById('ferr'),f=['f1','f2','f3','f4','f5'].map(function(i){return document.getElementById(i)}),m=document.getElementById('fml'),waUrl='';
+  function up(){
+    var n=f[0].value.trim(),c=f[1].value.trim(),k=f[2].value.trim(),s=f[3].value,x=f[4].value.trim(),E=d.lang=='en';
+    var lines=[E?'Hello AUDIRA,':'مرحبًا أوديرا،'];
+    if(n)lines.push(E?('I am '+n+(c?' from '+c:'')):('أنا '+n+(c?' من '+c:'')));
+    lines.push((E?'I need: ':'أحتاج إلى: ')+s+'.');
+    if(x)lines.push(x);if(k)lines.push((E?'Contact: ':'للتواصل: ')+k);
+    waUrl="https://wa.me/201020837672?text="+encodeURIComponent(lines.join('\n'));
+    if(fe&&fe.classList.contains('on')&&!fe.dataset.ok){
+      if(n&&k){fe.classList.remove('on');fe.textContent=''}
+      else{fe.textContent=E?'Please enter your name and phone or email first.':'يرجى كتابة الاسم ورقم الهاتف أو الإيميل أولاً.'}
+    }
+  }
+  function showMsg(txt,ok){if(!fe)return;fe.textContent=txt;fe.style.color=ok?'#22c55e':'';if(ok){fe.dataset.ok='1'}else{delete fe.dataset.ok}fe.classList.add('on')}
+  function valid(){var E=d.lang=='en';if(!f[0].value.trim()||!f[2].value.trim()){showMsg(E?'Please enter your name and phone or email first.':'يرجى كتابة الاسم ورقم الهاتف أو الإيميل أولاً.',false);(!f[0].value.trim()?f[0]:f[2]).focus();return false}return true}
+  if(cf)cf.addEventListener('submit',function(e){e.preventDefault();if(!valid())return;up();window.open(waUrl,'_blank','noopener')});
+  if(m)m.addEventListener('click',function(){
+    if(!valid())return;
+    var E=d.lang=='en',n=f[0].value.trim(),c=f[1].value.trim(),k=f[2].value.trim(),s=f[3].value,x=f[4].value.trim(),origTxt=m.textContent;
+    m.disabled=true;m.textContent=E?'Sending...':'جاري الإرسال...';
+    fetch('https://formsubmit.co/ajax/info@audiraeg.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,company:c||'-',contact:k,service:s,message:x||'-',_subject:(E?'Consultation request - ':'طلب استشارة - ')+s,_template:'table'})})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(){showMsg(E?'Your message was sent successfully! We will contact you soon.':'تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.',true);cf.reset();up()})
+    .catch(function(){showMsg(E?'Could not send automatically. Please try again or contact us on WhatsApp.':'تعذر الإرسال التلقائي. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.',false)})
+    .finally(function(){m.disabled=false;m.textContent=origTxt});
+  });
+  f.forEach(function(e){if(e){e.addEventListener('input',up);e.addEventListener('change',up)}});
+  window.addEventListener('langchange',up);up();
+})();
+
+/* 5. Bilingual AR/EN Dictionary */
+(function(){
+  var EN={
+    "الذكاء المالي والتكنولوجيا":"Financial Intelligence & Technology",
+    "خدماتنا":"Services",
+    "التطبيق الذكي":"Smart App",
+    "من نحن":"About",
+    "نماذج التعاون":"Engagement",
+    "الأسئلة":"FAQ",
+    "احجز استشارة مجانية":"Book a free consultation",
+    "AUDIRA · أوديرا":"AUDIRA",
+    "الأرقام كثيرة.":"Numbers are plentiful.",
+    "الوضوح":"Clarity",
+    "هو الناقص.":"is what is missing.",
+    "نساعد الشركات على تنظيم الإدارة المالية، وفهم البيانات، وتطوير الحلول التقنية، وتوظيف الذكاء الاصطناعي لدعم الأداء واتخاذ القرار. مصر ودول مجلس التعاون الخليجي.":"We help companies organize financial management, understand their data, build technology solutions and use AI to support performance and decisions. Egypt and the GCC.",
+    "استعرض خدماتنا ↓":"Explore our services ↓",
+    "01 · الإدارة المالية والمحاسبية":"01 · Financial management & accounting",
+    "نظام مالي منظم":"An organized financial system",
+    "إدارة وتنظيم العمليات والسجلات المالية، والتقارير، والتدفقات النقدية، والرقابة.":"Managing financial operations and records, reporting, cash flow and controls.",
+    "02 · الخدمات والاستشارات الضريبية":"02 · Tax services & advisory",
+    "التزامات في موعدها":"Obligations on time",
+    "إعداد الإقرارات ومتابعة الالتزامات والإجراءات الضريبية وفق المتطلبات المحلية.":"Preparing returns and tracking tax obligations and procedures under local requirements.",
+    "03 · تحليل البيانات وذكاء الأعمال":"03 · Data analytics & business intelligence",
+    "بيانات تتحول إلى رؤية":"Data turned into insight",
+    "تقارير ولوحات معلومات ومؤشرات تدعم الإدارة في متابعة الأداء وفهم الاتجاهات.":"Reports, dashboards and indicators that help management track performance and understand trends.",
+    "04 · التطبيقات والحلول المخصصة":"04 · Custom applications & solutions",
+    "تطبيق مصمم لشركتك":"An app built for your company",
+    "تقارير وتنبيهات بالتغيرات المهمة، ومساعد ذكي يجيب عن أسئلتك بلغتك.":"Reports and alerts on important changes, and a smart assistant that answers your questions in your language.",
+    "05 + 06 · التدريب والتخطيط":"05 + 06 · Training & planning",
+    "فرق أقوى وخطط أوضح":"Stronger teams, clearer plans",
+    "05 التدريب والتطوير:":"05 Training and development:",
+    "برامج منظمة بشهادات إتمام وتدريب عملي مخصص للشركات.":"Structured programs with completion certificates, and hands-on training tailored to companies.",
+    "06 الموازنات والتخطيط المالي:":"06 Budgeting and financial planning:",
+    "تقدير الإيرادات والمصروفات وتحليل الانحرافات.":"Estimating revenues and expenses and analyzing variances.",
+    "نخدم مصر ودول مجلس التعاون الخليجي.":"We serve Egypt and the GCC countries.",
+    "مرّر للأسفل":"Scroll down",
+    "ستة مسارات. رؤية واحدة متكاملة.":"Six tracks. One integrated vision.",
+    "ست خدمات مترابطة، يمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل.":"Six connected services, available on their own or as part of an integrated engagement.",
+    "استكشف الخدمة":"Explore service",
+    "الإدارة المالية والمحاسبية":"Financial management & accounting",
+    "نقدم خدمات المحاسبة والمالية للشركات، ويمكن تحديد نطاق الإدارة وفق طبيعة النشاط وحجم العمليات.":"We provide accounting and finance services for companies, with the scope set by the nature of the business and the volume of operations.",
+    "الخدمات والاستشارات الضريبية":"Tax services & advisory",
+    "نساند العملاء في تنظيم ملفاتهم والتزاماتهم الضريبية ومتابعة الإجراءات ذات الصلة.":"We support clients in organizing their tax files and obligations and following the related procedures.",
+    "تحليل البيانات وذكاء الأعمال":"Data analytics & business intelligence",
+    "نحوّل بيانات الشركة إلى تحليلات وتقارير تساعد الإدارة على متابعة الأداء وفهم الاتجاهات.":"We turn company data into analysis and reports that help management track performance and understand trends.",
+    "التطبيقات والحلول التقنية المخصصة":"Custom applications & technology solutions",
+    "نطور تطبيق أعمال مخصصاً لكل عميل وفق نشاطه واحتياجاته، ويرتبط ببيانات الشركة الفعلية.":"We build a business application tailored to each client's activity and needs, connected to actual company data.",
+    "التدريب والتطوير":"Training & development",
+    "برامج منظمة بمحتوى وأهداف واضحة وشهادات إتمام، وتدريب عملي مخصص للشركات.":"Structured programs with clear content, goals and completion certificates, and tailored hands-on training.",
+    "إعداد الموازنات والتخطيط المالي":"Budgeting & financial planning",
+    "نساعد الشركات على بناء موازنات مالية وتشغيلية تربط الأهداف بالتنفيذ والمتابعة.":"We help companies build financial and operating budgets that tie goals to execution and follow-up.",
+    "تكنولوجيا مصممة لنشاطك":"Technology built for your business",
+    "بيانات شركتك، في جيبك.":"Your company data, in your pocket.",
+    "نطور تطبيق جوال مخصص لكل شركة وفق طبيعة نشاطها واحتياجاتها، ويرتبط ببياناتها الفعلية من خلال التكاملات المتاحة. يمنح الإدارة وصولاً واضحاً للمؤشرات والتقارير، مع مساعد ذكي يفهم الأسئلة باللغة الطبيعية.":"We build a custom mobile business app for each company tailored to its operations and connected to its actual data via available integrations. Management gets clear access to KPIs and reports, with a smart assistant that understands natural-language questions.",
+    "متابعة الإيرادات والتحصيلات والمصروفات":"Track revenue, collections & expenses",
+    "عرض الأرباح ومؤشرات الأداء":"View profit & performance KPIs",
+    "تقارير تفصيلية ومجمعة":"Detailed & summary reports",
+    "تنبيهات عند التغيرات المهمة":"Alerts on important changes",
+    "مساعد AI للإجابة والتحليل":"AI assistant for answers & analysis",
+    "صلاحيات حسب أدوار المستخدمين":"Role-based user permissions",
+    "ناقش تطبيق شركتك":"Discuss your company app",
+    "SMART NOTIFICATIONS":"SMART NOTIFICATIONS",
+    "مؤشر أداء جديد":"New performance insight",
+    "راجع تغيراً مهماً في هامش التشغيل هذا الأسبوع":"Review an important operating margin change this week",
+    "تقرير مجدول جاهز":"Scheduled report ready",
+    "تم إصدار ملخص التدفقات النقدية الشهري للإدارة":"Monthly cash flow summary published for management",
+    "اسأل المساعد الذكي":"Ask your AI assistant",
+    "احصل على إجابات فورية وتحليل من بياناتك بلغتك":"Get instant answers and analysis from your data",
+    "BUSINESS INTELLIGENCE":"BUSINESS INTELLIGENCE",
+    "نظرة عامة":"Overview",
+    "تحليل البنود":"Analysis",
+    "متابعة السيولة":"Monitor",
+    "مؤشرات الربح":"Insights",
+    "اطرح أي سؤال حول إيرادات أو مصروفات شركتك...":"Ask any question about your company revenue or expenses...",
+    "مصر":"Egypt",
+    "دول مجلس التعاون الخليجي":"GCC countries",
+    "نجمع بين الخبرة المالية والقدرات التقنية والتدريبية لتقديم حلول مترابطة.":"We combine financial expertise with technology and training capabilities to deliver connected solutions.",
+    "AUDIRA مجموعة للذكاء المالي والتكنولوجيا، تخدم الشركات في مصر ودول مجلس التعاون الخليجي.":"AUDIRA is a financial intelligence and technology group serving companies in Egypt and the GCC.",
+    "[نص تجريبي لقصة التأسيس: متى بدأت أوديرا، ولماذا، وما الذي رأيتَه في السوق ودفعك لإنشائها. يرجى كتابته بكلماتك.]":"[Placeholder for the founding story: when AUDIRA started, why, and what you saw in the market that led you to create it. Please write it in your own words.]",
+    "خبرات فريق AUDIRA":"The AUDIRA team's expertise",
+    "يجمع الفريق بين تخصصات مالية ومحاسبية وتحليلية وتقنية وتدريبية، بما يتيح معالجة التحديات من أكثر من زاوية.":"The team combines financial, accounting, analytical, technical and training disciplines, so challenges can be approached from more than one angle.",
+    "المحاسبة والإدارة المالية والمراجعة والتحليل المالي.":"Accounting, financial management, auditing and financial analysis.",
+    "البرمجة وتطوير التطبيقات والحلول التقنية.":"Programming and development of applications and technology solutions.",
+    "الذكاء الاصطناعي وأتمتة العمليات والتدريب.":"AI, process automation and training.",
+    "مزيج من المؤهلات المهنية ضمن الفريق، إلى جانب المهارات العملية في":"A mix of professional qualifications within the team, alongside hands-on skills in",
+    "والذكاء الاصطناعي وتطوير التطبيقات:":"AI and application development:",
+    "القطاعات التي نخدمها":"Sectors we serve",
+    "خبرات في أنشطة اقتصادية متنوعة":"Experience across a range of business activities",
+    "نكيّف الحلول وفق طبيعة كل نشاط.":"We adapt solutions to the nature of each business.",
+    "الصناعة والتصنيع":"Industry & manufacturing",
+    "التجارة والتوزيع":"Trade & distribution",
+    "العقارات":"Real estate",
+    "المقاولات والإنشاءات":"Contracting & construction",
+    "الخدمات والشركات المهنية":"Services & professional firms",
+    "الاستثمار":"Investment",
+    "تأجير السيارات":"Car rental",
+    "المطاعم والفنادق":"Restaurants & hotels",
+    "الشركات الصغيرة والمتوسطة":"Small & medium enterprises",
+    "الشركات الناشئة":"Startups",
+    "لماذا أوديرا":"Why AUDIRA",
+    "أرقام تجريبية: يرجى التأكيد قبل النشر":"Sample figures: please confirm before publishing",
+    "ما يمكن قياسه نضعه أمامك":"What can be measured, we put in front of you",
+    "خدمات مترابطة":"Connected services",
+    "قطاعات نخدمها":"Sectors we serve",
+    "شركة تعمل معنا":"Companies working with us",
+    "متدرب في برامجنا":"Trainees in our programs",
+    "«[نص شهادة العميل الأول: سطرين عن النتيجة التي حققتها أوديرا له.]»":"\"[First client testimonial: two lines about the result AUDIRA delivered for them.]\"",
+    "[اسم العميل] · [المسمى] · [الشركة]":"[Client name] · [Title] · [Company]",
+    "«[نص شهادة العميل الثاني.]»":"\"[Second client testimonial.]\"",
+    "«[نص شهادة العميل الثالث.]»":"\"[Third client testimonial.]\"",
+    "كل الأرقام والشهادات هنا نماذج للعرض فقط، وليست بيانات حقيقية. استبدلها ببياناتك قبل النشر.":"All figures and testimonials here are samples for display only, not real data. Replace them with your own before publishing.",
+    "الأسعار تجريبية: يرجى التأكيد قبل النشر":"Sample prices: please confirm before publishing",
+    "نختار طريقة التعاون وفق نطاق العمل واحتياجاتك":"We choose the engagement model by scope of work and your needs",
+    "اشتراك شهري":"Monthly subscription",
+    "للخدمات المستمرة.":"For ongoing services.",
+    "مشروع محدد":"Defined project",
+    "بمخرجات ونطاق متفق عليه.":"With agreed deliverables and scope.",
+    "شراكة سنوية":"Annual partnership",
+    "طويلة الأجل.":"Long term.",
+    "خدمات عند الطلب":"On-demand services",
+    "حسب الحاجة.":"As needed.",
+    "متابعة مستمرة":"Continuous follow-up",
+    "يمكن أن يشمل التعاون تقارير أداء دورية، ودعماً فنياً، وتطويراً مستمراً للحلول، واستشارات مالية وإدارية وفق الاتفاق.":"An engagement can include periodic performance reports, technical support, continuous improvement of solutions, and financial and management advice as agreed.",
+    "اسألنا عن النموذج المناسب":"Ask us which model fits",
+    "الأسعار [XXX] علامات مكان، وليست عرضًا حقيقيًا. تُحدَّد الأسعار الفعلية قبل النشر.":"Prices shown as [XXX] are placeholders, not a real offer. Actual prices are set before publishing.",
+    "الأسئلة الشائعة":"FAQ",
+    "قبل أن تسأل، ربما تجد الجواب هنا":"Before you ask, you may find the answer here",
+    "أين تعملون؟":"Where do you work?",
+    "هل يمكن الاستفادة من خدمة واحدة فقط؟":"Can we use just one service?",
+    "نعم. خدماتنا مترابطة، ويمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل.":"Yes. Our services are connected and can be used on their own or as part of an integrated engagement.",
+    "ما الأدوات التي تعملون بها؟":"Which tools do you use?",
+    "المتقدم،":"(advanced),",
+    "وأدوات الذكاء الاصطناعي.":"and AI tools.",
+    "هل التطبيق المخصص يعرض بياناتنا لحظة بلحظة؟":"Does the custom app show our data in real time?",
+    "التطبيق يرتبط ببيانات الشركة بحسب إعدادات التكامل المتفق عليها. وتحديث البيانات الفوري يعتمد على مصادر البيانات والتكاملات وإعدادات النظام لديكم.":"The app connects to company data according to the agreed integration settings. Real-time updates depend on your data sources, integrations and system settings.",
+    "هل تمثلونا أمام الجهات الضريبية؟":"Do you represent us before tax authorities?",
+    "التمثيل يتم وفق التراخيص والاشتراطات المعمول بها في كل دولة. تقديم الخدمات الضريبية والتمثيل يخضع للقوانين ومتطلبات الترخيص والتفويض في الدولة المعنية.":"Representation is provided under the licenses and requirements applicable in each country. Tax services and representation are subject to the laws and the licensing and authorization requirements of the country concerned.",
+    "كيف تُحدَّد الأسعار؟":"How is pricing set?",
+    "نختار طريقة التعاون وفق نطاق العمل واحتياجاتك: اشتراك شهري أو مشروع محدد أو شراكة سنوية أو خدمات عند الطلب.":"We choose the engagement model by scope of work and your needs: monthly subscription, defined project, annual partnership or on-demand services.",
+    "الخطوة التالية":"Next step",
+    "لنبدأ بمحادثة":"Let's start a",
+    "واضحة":"clear conversation",
+    "شاركنا التحدي الحالي في شركتك — وسنقترح عليك نطاق العمل الأنسب في المحاسبة، التحليل المالي، أو الحلول التقنية.":"Share your current challenge — and we'll propose the best scope in accounting, financial analysis, or technology solutions.",
+    "رد مباشر عبر واتساب أو البريد":"Direct reply via WhatsApp or email",
+    "راسلنا على واتساب":"Message us on WhatsApp",
+    "أو املأ نموذج التواصل":"Or fill the contact form",
+    "تواصل معنا":"Contact us",
+    "ابدأ بمحادثة، والباقي يتضح":"Start with a conversation, the rest becomes clear",
+    "أخبرنا عن شركتك وما تحتاجه، ونقترح عليك نطاق التعاون المناسب.":"Tell us about your company and what you need, and we'll suggest the right engagement.",
+    "واتساب":"WhatsApp",
+    "البريد الإلكتروني":"Email",
+    "نخدم":"We serve",
+    "الاسم":"Name",
+    "الشركة":"Company",
+    "رقم الهاتف أو الإيميل":"Phone or email",
+    "أحتاج إلى":"I need",
+    "استشارة مالية":"Financial consultation",
+    "خدمات ضريبية":"Tax services",
+    "تحليل بيانات وذكاء أعمال":"Data analytics & BI",
+    "تطبيق أو حل مخصص":"Custom app or solution",
+    "تدريب لفريقي":"Training for my team",
+    "موازنات وتخطيط مالي":"Budgeting & financial planning",
+    "رسالتك":"Message",
+    "احجز استشارتك المجانية عبر واتساب":"Book your free consultation on WhatsApp",
+    "أو عبر البريد":"Or via email",
+    "يمكنك الإرسال مباشرة عبر البريد الإلكتروني أو فتح رسالة جاهزة في واتساب.":"You can send directly by email or open a pre-filled WhatsApp message.",
+    "خدمات مالية وتقنية لشركات مصر ودول مجلس التعاون الخليجي.":"Financial and technology services for companies in Egypt and the GCC.",
+    "الصفحة":"Page",
+    "الخدمات":"Services",
+    "تواصل":"Contact",
+    "التطبيقات المخصصة":"Custom apps",
+    "الموازنات والتخطيط":"Budgeting & planning",
+    "جميع الحقوق محفوظة":"All rights reserved"
+  };
+  var ATTR={
+    "اسمك":"Your name",
+    "اسم الشركة":"Company name",
+    "للتواصل معك":"For us to reach you",
+    "اكتب نبذة قصيرة عن شركتك وما تحتاجه":"Write a brief note about your company and what you need",
+    "تبديل الوضع الليلي والنهاري":"Toggle dark/light mode",
+    "الوضع الليلي / النهاري":"Dark / Light mode",
+    "فتح القائمة":"Open menu",
+    "العودة للأعلى":"Back to top",
+    "إغلاق":"Close"
+  };
+  var d=document.documentElement,ob=document.getElementById('lgb'),orig=new WeakMap();
+  function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode()){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&n.nodeValue.trim())a.push(n)}return a}
+  function apply(l){
+    var en=l==='en';
+    texts().forEach(function(n){var o=orig.get(n);if(o===undefined){o=n.nodeValue;orig.set(n,o)}var k=o.trim();n.nodeValue=(en&&EN[k]!==undefined)?o.replace(k,function(){return EN[k]}):o});
+    [].forEach.call(document.querySelectorAll('[placeholder],[aria-label],[title]'),function(e){['placeholder','aria-label','title'].forEach(function(a){if(!e.hasAttribute(a))return;var key='data-o-'+a;if(!e.hasAttribute(key))e.setAttribute(key,e.getAttribute(a));var o=e.getAttribute(key);e.setAttribute(a,en&&ATTR[o]?ATTR[o]:o)})});
+    d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';
+    if(ob){ob.textContent=en?'عربي':'EN';ob.setAttribute('aria-label',en?'التبديل إلى العربية':'Switch to English')}
+    document.title=en?'AUDIRA | Financial Intelligence & Technology Group':'AUDIRA — Financial Intelligence & Technology Group';
+    window.dispatchEvent(new Event('langchange'));
+  }
+  function set(l){try{localStorage.setItem('audira-lang',l)}catch(e){}apply(l)}
+  if(ob)ob.addEventListener('click',function(){set(d.lang==='en'?'ar':'en')});
+  var s=null;try{s=localStorage.getItem('audira-lang')}catch(e){}
+  if(s==='en')apply('en');
+})();
+
+/* 6. Intro, Scroll Progress, Background Particles, Mobile Nav & Back to Top */
+(function(){
+  try{
+    var d=document.documentElement,el=document.getElementById('intro');
+    if(el){
+      var seen=false;try{seen=!!sessionStorage.getItem('audira_intro_seen')}catch(e){}
+      if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.remove();d.classList.remove('introing')}
+      else{
+        try{sessionStorage.setItem('audira_intro_seen','1')}catch(e){}
+        d.classList.add('introing');var done=false,T=[];
+        function fin(){if(done)return;done=true;T.forEach(clearTimeout);el.removeEventListener('click',fin);window.removeEventListener('wheel',fin);window.removeEventListener('scroll',fin);window.removeEventListener('touchstart',fin);window.removeEventListener('keydown',fin);el.classList.add('out');d.classList.remove('introing');setTimeout(function(){el.remove()},420)}
+        el.addEventListener('click',fin);window.addEventListener('wheel',fin,{passive:true});window.addEventListener('scroll',fin,{passive:true});window.addEventListener('touchstart',fin,{passive:true});window.addEventListener('keydown',fin);
+        function an(n,kf,o){var e=document.getElementById(n);if(e&&e.animate)e.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.2,.7,.2,1)'},o));else if(e)e.style.opacity=1}
+        an('il5',[{opacity:0,transform:'translate(-14.8px,2.3px)'},{opacity:1,transform:'translate(-14.8px,0)'}],{duration:280,delay:50});
+        an('il5',[{transform:'translate(-14.8px,0)'},{transform:'translate(0,0)'}],{duration:260,delay:360,composite:'replace'});
+        for(var i=0;i<5;i++)an('il'+i,[{opacity:0,transform:'translateY(1.6px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,delay:520+65*i});
+        var sb=el.querySelector('.isub');if(sb&&sb.animate)sb.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,delay:850,fill:'both',easing:'ease-out'});else if(sb)sb.style.opacity=1;
+        T.push(setTimeout(fin,1500));
+      }
+    }
+  }catch(e){}
+
+  var sp=document.createElement('div');sp.id='sp';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp);
+  var b=document.querySelector('.bar'),bt=document.getElementById('btt');
+  function onScroll(){
+    var de=document.documentElement,y=window.pageYOffset||de.scrollTop||0,m=(de.scrollHeight-innerHeight)||1;
+    sp.style.transform='scaleX('+Math.max(0,Math.min(1,y/m))+')';
+    if(b)b.classList.toggle('sc',y>30);
+    if(bt)bt.classList.toggle('on',y>600);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(bt)bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  var mb=document.getElementById('mbt'),mn=document.getElementById('mnav');
+  if(mb&&mn){
+    function tog(open){var o=typeof open==='boolean'?open:mn.hasAttribute('hidden');if(o)mn.removeAttribute('hidden');else mn.setAttribute('hidden','');mb.setAttribute('aria-expanded',o?'true':'false')}
+    mb.addEventListener('click',function(e){e.stopPropagation();tog()});
+    mn.addEventListener('click',function(e){if(e.target.closest('a'))tog(false)});
+    document.addEventListener('click',function(e){if(!mn.hasAttribute('hidden')&&!mn.contains(e.target)&&e.target!==mb)tog(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mn.hasAttribute('hidden')){tog(false);mb.focus()}});
+  }
+
+  try{
+    var c=document.getElementById('pf');if(c&&c.getContext){
+      document.body.appendChild(c);
+      var x=c.getContext('2d'),P=[],W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),mx=-9e3,my=-9e3,mt=0,coarse=matchMedia('(pointer:coarse)').matches,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function init(){W=innerWidth;H=innerHeight;c.style.width=W+'px';c.style.height=H+'px';c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);P=[];var g=W<700?108:112,cols=Math.ceil(W/g)+1,rows=Math.ceil(H/g)+1;for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){var hx=i*g+(Math.random()-.5)*g*.95,hy=j*g+(Math.random()-.5)*g*.95;P.push({hx:hx,hy:hy,x:hx,y:hy,vx:0,vy:0,s:.65+Math.random()*.7,a:.18+Math.random()*.2})}}
+      function pos(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;mt=performance.now()}
+      addEventListener('mousemove',pos);addEventListener('touchmove',function(e){if(e.touches[0])pos(e.touches[0])},{passive:true});addEventListener('resize',init);
+      function isL(){return document.documentElement.getAttribute('data-theme')==='light'}function col(){return isL()?'140,100,15':'217,178,78'}
+      var R=150,t0=performance.now();
+      function f(now){requestAnimationFrame(f);if(document.hidden||document.getElementById('intro'))return;var cc=col(),px=mx,py=my;if(now-mt>2500){var t=(now-t0)/1000;px=W*(.5+.32*Math.sin(t*.35));py=H*(.5+.28*Math.cos(t*.27));R=coarse?110:90}else R=150;x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-px,dy=p.y-py,d2=dx*dx+dy*dy;if(d2<R*R&&d2>.01){var dd=Math.sqrt(d2),k=(1-dd/R);k=k*k*7;p.vx+=dx/dd*k;p.vy+=dy/dd*k}p.vx+=(p.hx-p.x)*.035;p.vy+=(p.hy-p.y)*.035;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;if(p.y<76)continue;var dsp=Math.min(1,Math.hypot(p.x-p.hx,p.y-p.hy)/40);var al=isL()?Math.min(.72,p.a*1.75+dsp*.28):(p.a+dsp*.22);x.fillStyle='rgba('+cc+','+al+')';x.beginPath();x.arc(p.x,p.y,p.s*(1+dsp*.4),0,6.283);x.fill()}}
+      init();if(!rm)requestAnimationFrame(f);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

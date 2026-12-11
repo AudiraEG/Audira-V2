@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHN0eWxlPSJkaXNwbGF5OmJsb2NrIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjE2IiBmaWxsPSIjQzc5QjJGIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuNSAyMC41KSBzY2FsZSg4LjUpIj48cG9seWdvbiBwb2ludHM9IjAuMDAsNy4wMCAyLjUwLDAuMDAgMy41MCwwLjAwIDYuMDAsNy4wMCA0LjQwLDcuMDAgMy4wMCwzLjA5IDEuNjAsNy4wMCIgZmlsbD0iIzBCMTAyMCIvPjwvZz48L3N2Zz4=">
+<meta name="theme-color" content="#0A0E18">
+<title>AUDIRA — الخدمات والحلول</title>
+<script>
+(function(){
+  var t=null,l=null;
+  try{t=localStorage.getItem('audira-theme');l=localStorage.getItem('audira-lang')}catch(e){}
+  if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+  var d=document.documentElement;d.setAttribute('data-theme',t);
+  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute('content',t==='light'?'#F6F4EE':'#0A0E18');
+  if(l==='en'){d.lang='en';d.dir='ltr'}else{d.lang='ar';d.dir='rtl'}
+  d.classList.add('no-intro');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="audira-shared.css">
+<style>
+.tax-reg-en{display:none}
+html[lang="en"] .tax-reg-ar{display:none}
+html[lang="en"] .tax-reg-en{display:inline}
+</style>
+</head>
+<body>
+<canvas id="pf" aria-hidden="true"></canvas>
+
+<header class="bar sc">
+  <a class="logo" href="index2.html" aria-label="AUDIRA">
+    <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+    <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="22" width="111.9" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+    <small>الذكاء المالي والتكنولوجيا</small>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a class="l" href="index2.html">الرئيسية</a>
+    <a class="l" href="services.html" aria-current="page">خدماتنا</a>
+    <a class="l" href="about-models.html">من نحن</a>
+    <a class="l" href="contact.html">تواصل معنا</a>
+    <a class="pill" href="contact.html">احجز استشارة مجانية</a>
+    <button class="lgb" type="button" id="lgb" aria-label="Language">EN</button>
+    <button class="tg" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+    </button>
+    <button class="mbt" type="button" id="mbt" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="قائمة الجوال" hidden>
+  <a class="ml" href="index2.html">الرئيسية</a>
+  <a class="ml" href="services.html" aria-current="page">خدماتنا</a>
+  <a class="ml" href="about-models.html">من نحن</a>
+  <a class="ml" href="contact.html">تواصل معنا</a>
+  <a class="btn" href="contact.html">احجز استشارة مجانية</a>
+</nav>
+
+<main>
+  <section class="page-hd">
+    <div class="x-w">
+      <div class="x-k">خدماتنا</div>
+      <h1>ستة مسارات. رؤية واحدة متكاملة.</h1>
+      <p>ست خدمات مترابطة، يمكن الاستفادة منها بشكل مستقل أو ضمن نطاق تعاون متكامل. اضغط على أي خدمة لاستعراض نطاق العمل الكامل والمخرجات.</p>
+    </div>
+  </section>
+
+  <!-- 6 Services 3x2 -->
+  <section class="x-sec" id="services">
+    <div class="x-w">
+      <div class="svc-grid">
+        <article class="svc-card rv" data-svc="finance" tabindex="0" role="button" aria-label="الإدارة المالية والمحاسبية — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg></span>
+              <span class="svc-code">FINANCE / 01</span>
+            </div>
+            <h3>الإدارة المالية والمحاسبية</h3>
+            <p>نقدم خدمات المحاسبة والمالية للشركات، ويمكن تحديد نطاق الإدارة وفق طبيعة النشاط وحجم العمليات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="tax" style="--d:.05s" tabindex="0" role="button" aria-label="الخدمات والاستشارات الضريبية — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></svg></span>
+              <span class="svc-code">TAX / 02</span>
+            </div>
+            <h3>الخدمات والاستشارات الضريبية</h3>
+            <p>نساند العملاء في تنظيم ملفاتهم والتزاماتهم الضريبية ومتابعة الإجراءات ذات الصلة.</p>
+            <div class="dlg-note"><span class="tax-reg-ar">تقديم الخدمات الضريبية والتمثيل يخضع للقوانين ومتطلبات الترخيص والتفويض في الدولة المعنية.</span><span class="tax-reg-en" lang="en" dir="ltr">Providing tax services and representation is subject to the laws and licensing and authorization requirements of the country concerned.</span></div>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="analytics" style="--d:.1s" tabindex="0" role="button" aria-label="تحليل البيانات وذكاء الأعمال — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+              <span class="svc-code">ANALYTICS / 03</span>
+            </div>
+            <h3>تحليل البيانات وذكاء الأعمال</h3>
+            <p>نحوّل بيانات الشركة إلى تحليلات وتقارير تساعد الإدارة على متابعة الأداء وفهم الاتجاهات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="app" tabindex="0" role="button" aria-label="التطبيقات والحلول التقنية المخصصة — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+              <span class="svc-code">TECHNOLOGY / 04</span>
+            </div>
+            <h3>التطبيقات والحلول التقنية المخصصة</h3>
+            <p>نطور تطبيق أعمال مخصصاً لكل عميل وفق نشاطه واحتياجاته، ويرتبط ببيانات الشركة الفعلية.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="training" style="--d:.05s" tabindex="0" role="button" aria-label="التدريب والتطوير — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+              <span class="svc-code">ENABLEMENT / 05</span>
+            </div>
+            <h3>التدريب والتطوير</h3>
+            <p>برامج منظمة بمحتوى وأهداف واضحة وشهادات إتمام، وتدريب عملي مخصص للشركات.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+
+        <article class="svc-card rv" data-svc="budget" style="--d:.1s" tabindex="0" role="button" aria-label="إعداد الموازنات والتخطيط المالي — استكشف الخدمة">
+          <div>
+            <div class="svc-top">
+              <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <span class="svc-code">PLANNING / 06</span>
+            </div>
+            <h3>إعداد الموازنات والتخطيط المالي</h3>
+            <p>نساعد الشركات على بناء موازنات مالية وتشغيلية تربط الأهداف بالتنفيذ والمتابعة.</p>
+          </div>
+          <span class="svc-act"><span>استكشف الخدمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart App Section -->
+  <section class="x-sec alt" id="smart-app">
+    <div class="x-w app-wrap">
+      <div class="rv">
+        <div class="x-k">تكنولوجيا مصممة لنشاطك</div>
+        <h2 class="x-t2">بيانات شركتك، في جيبك.</h2>
+        <p class="lead">نطور تطبيق جوال مخصص لكل شركة وفق طبيعة نشاطها واحتياجاتها، ويرتبط ببياناتها الفعلية من خلال التكاملات المتاحة. يمنح الإدارة وصولاً واضحاً للمؤشرات والتقارير، مع مساعد ذكي يفهم الأسئلة باللغة الطبيعية.</p>
+        <ul class="app-pts">
+          <li>متابعة الإيرادات والتحصيلات والمصروفات</li>
+          <li>عرض الأرباح ومؤشرات الأداء</li>
+          <li>تقارير تفصيلية ومجمعة</li>
+          <li>تنبيهات عند التغيرات المهمة</li>
+          <li>مساعد AI للإجابة والتحليل</li>
+          <li>صلاحيات حسب أدوار المستخدمين</li>
+        </ul>
+        <a class="btn" href="contact.html?service=app">ناقش تطبيق شركتك</a>
+      </div>
+      <div class="phones rv" style="--d:.1s" aria-label="معاينة تطبيق أوديرا الذكي">
+        <div class="phone">
+          <div class="ph-hd"><b>AUDIRA</b><small>SMART NOTIFICATIONS</small></div>
+          <div class="ph-nt"><strong><span>مؤشر أداء جديد</span><i>✦</i></strong><span>راجع تغيراً مهماً في هامش التشغيل هذا الأسبوع</span></div>
+          <div class="ph-nt"><strong><span>تقرير مجدول جاهز</span><i>▣</i></strong><span>تم إصدار ملخص التدفقات النقدية الشهري للإدارة</span></div>
+          <div class="ph-nt"><strong><span>اسأل المساعد الذكي</span><i>◎</i></strong><span>احصل على إجابات فورية وتحليل من بياناتك بلغتك</span></div>
+        </div>
+        <div class="phone">
+          <div class="ph-hd"><b>AUDIRA</b><small>BUSINESS INTELLIGENCE</small></div>
+          <div class="ph-kpis">
+            <div class="ph-kpi"><small>REVENUE</small><b>نظرة عامة</b></div>
+            <div class="ph-kpi"><small>EXPENSES</small><b>تحليل البنود</b></div>
+            <div class="ph-kpi"><small>CASH FLOW</small><b>متابعة السيولة</b></div>
+            <div class="ph-kpi"><small>PROFIT</small><b>مؤشرات الربح</b></div>
+          </div>
+          <div class="ph-chart"><svg viewBox="0 0 180 60" aria-hidden="true"><rect x="8" y="16" width="24" height="40" rx="2" fill="var(--ac)" opacity=".55"/><rect x="42" y="8" width="24" height="48" rx="2" fill="var(--ac)" opacity=".85"/><rect x="76" y="24" width="24" height="32" rx="2" fill="var(--ac)" opacity=".5"/><rect x="110" y="12" width="24" height="44" rx="2" fill="var(--ac)" opacity=".9"/><rect x="144" y="18" width="24" height="38" rx="2" fill="var(--ac)" opacity=".7"/></svg></div>
+          <div class="ph-ai"><small>AI ASSISTANT</small><span>اطرح أي سؤال حول إيرادات أو مصروفات شركتك...</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="x-sec" id="sectors">
+    <div class="x-w">
+      <div class="x-h rv">
+        <div class="x-k">القطاعات التي نخدمها</div>
+        <h2>خبرات في أنشطة اقتصادية متنوعة</h2>
+        <p>نكيّف الحلول وفق طبيعة كل نشاط.</p>
+      </div>
+      <div class="x-sg">
+        <div class="x-s rv"><b>01</b>الصناعة والتصنيع</div>
+        <div class="x-s rv"><b>02</b>التجارة والتوزيع</div>
+        <div class="x-s rv"><b>03</b>العقارات</div>
+        <div class="x-s rv"><b>04</b>المقاولات والإنشاءات</div>
+        <div class="x-s rv"><b>05</b>الخدمات والشركات المهنية</div>
+        <div class="x-s rv"><b>06</b>الاستثمار</div>
+        <div class="x-s rv"><b>07</b>تأجير السيارات</div>
+        <div class="x-s rv"><b>08</b>المطاعم والفنادق</div>
+        <div class="x-s rv"><b>09</b>الشركات الصغيرة والمتوسطة</div>
+        <div class="x-s rv"><b>10</b>الشركات الناشئة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open CTA -->
+  <section class="cta2 rv" aria-labelledby="cta-title">
+    <div class="in">
+      <div class="cta-copy">
+        <div class="x-k">الخطوة التالية</div>
+        <h2 class="disp" id="cta-title">لنبدأ بمحادثة <em>واضحة</em>.</h2>
+        <p class="cta-sub">شاركنا التحدي الحالي في شركتك — وسنقترح عليك نطاق العمل الأنسب في المحاسبة، التحليل المالي، أو الحلول التقنية.</p>
+        <div class="cta-meta"><span>مصر ودول مجلس التعاون الخليجي</span><span>رد مباشر عبر واتساب أو البريد</span></div>
+      </div>
+      <div class="cta-act">
+        <a class="btn" href="https://wa.me/201020837672" target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <a class="btn o" href="contact.html">أو املأ نموذج التواصل</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="svc-modal" class="svc-dlg" aria-labelledby="dlg-title">
+  <div class="dlg-in">
+    <div class="dlg-head"><span class="dlg-k" id="dlg-k">AUDIRA / SERVICE DETAIL</span><button class="dlg-x" type="button" id="dlg-close" aria-label="إغلاق">×</button></div>
+    <h3 class="dlg-title" id="dlg-title"></h3>
+    <p class="dlg-desc" id="dlg-desc"></p>
+    <div class="dlg-sec"><h4 id="dlg-scope-lbl">نطاق العمل</h4><ul class="dlg-list" id="dlg-list"></ul></div>
+    <div class="dlg-sec" id="dlg-deliv-wrap"><h4 id="dlg-deliv-lbl">المخرجات المتوقعة</h4><p id="dlg-deliv" style="color:var(--mut);font-size:.94rem;line-height:1.8"></p><div class="dlg-tools" id="dlg-tools"></div></div>
+    <div class="dlg-note" id="dlg-note" hidden></div>
+    <div class="dlg-foot"><button class="btn" type="button" id="dlg-cta">ناقش هذه الخدمة معنا</button><a class="btn o" id="dlg-wa" href="https://wa.me/201020837672" target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="fbig">
+          <span class="lg-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#F3F1EC"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#F3F1EC" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#F3F1EC"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#F3F1EC" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#F3F1EC"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#D9B24E"/></svg></span>
+          <span class="lg-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.60 7" height="30" width="152.6" style="display:block;overflow:visible"><polygon points="0.00,7.00 2.47,0.00 3.53,0.00 6.00,7.00 4.30,7.00 3.00,3.32 1.70,7.00" fill="#0A0A0A"/><path d="M8.05 0V4.8Q8.05 6.15 9.7 6.15T11.35 4.8V0" fill="none" stroke="#0A0A0A" stroke-width="1.7"/><path d="M14.55 0.85H16.1Q18.05 0.85 18.05 3.5T16.1 6.15H14.55Z" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><rect x="20.4" y="0" width="1.7" height="7" fill="#0A0A0A"/><path d="M24.45 7V0.85H26.1Q27.35 0.85 27.35 2.35T26.1 4.2H24.45" fill="none" stroke="#0A0A0A" stroke-width="1.7" stroke-linejoin="miter"/><polygon points="24.40,3.6 26.35,3.6 28.55,7 26.60,7" fill="#0A0A0A"/><polygon points="29.60,7.00 32.07,0.00 33.13,0.00 35.60,7.00 33.90,7.00 32.60,3.32 31.30,7.00" fill="#A87F1C"/></svg></span>
+        </div>
+        <p class="ab"><span dir="ltr" style="display:block;text-align:right;unicode-bidi:isolate">AUDIRA · Financial Intelligence &amp; Technology Group<br>Intelligence That Empowers Business</span><span style="display:block;margin-top:10px">خدمات مالية وتقنية لشركات مصر ودول مجلس التعاون الخليجي.</span></p>
+      </div>
+      <div><h5>الصفحة</h5><a href="index2.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="about-models.html">من نحن</a><a href="contact.html">تواصل معنا</a></div>
+      <div><h5>الخدمات</h5><a href="services.html">الإدارة المالية والمحاسبية</a><a href="services.html">الخدمات الضريبية</a><a href="services.html">تحليل البيانات وذكاء الأعمال</a><a href="services.html">التطبيقات المخصصة</a><a href="services.html">التدريب والتطوير</a><a href="services.html">الموازنات والتخطيط</a></div>
+      <div><h5>تواصل</h5><a href="contact.html">احجز استشارة مجانية</a><a href="https://wa.me/201020837672" target="_blank" rel="noopener">+20 1020837672</a><a href="mailto:audiraeg@audiraeg.com">audiraeg@audiraeg.com</a><a>مصر ودول مجلس التعاون الخليجي</a></div>
+    </div>
+    <div class="fb"><span dir="ltr">AUDIRA · Financial Intelligence &amp; Technology Group © 2026</span><span>جميع الحقوق محفوظة</span></div>
+  </div>
+</footer>
+
+<button id="btt" type="button" aria-label="العودة للأعلى" title="العودة للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+<script src="audira-shared.js"></script>
+</body>
+</html>
